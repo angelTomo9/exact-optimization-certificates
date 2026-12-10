@@ -1,0 +1,47 @@
+Python: 3.11.2 | Comando: python3 certificar_c9_y_teorema_general.py
+
+=============================================================================
+c(9) DE BOYD-SEBO: n=180 (9x20), 16110 aristas | LP_BS=252, OPT_BS=308, B=128
+  alpha=8, beta_raw=26, beta_match(9)=20, 3(9)-7=20
+  D_0 (20x20) Held-Karp exacto en 1.052s; identidad D_0(u,v) == W(u,v)-1 verificada en 380/380 pares.
+  Cadenas abiertas L=1..9: {1: 8, 2: 24, 3: 40, 4: 56, 5: 72, 6: 88, 7: 104, 8: 120, 9: 136}
+  [CONCLUSION] beta_min(9) = 20 DEMOSTRADO EXACTAMENTE (cota inf = 20, cota sup DP = 20).
+
+[OK] CASOS q = 0 (m = 9, 11, 13, 15; pares m=10,12,14 imposibles por paridad):
+  m= 9, q=0:   1 patrones | min s_lb = 144 (>= 128)
+  m=11, q=0:   9 patrones | min s_lb = 145 (>= 128)
+  m=13, q=0:  45 patrones | min s_lb = 146 (>= 128)
+  m=15, q=0: 165 patrones | min s_lb = 147 (>= 128)
+
+[OK] CLASES q >= 1 RESUELTAS CON DP EXACTA (15 clases; 69 cerradas por exterior a beta=20):
+  m= 9, q=1: 0 cocientes admisibles
+  m= 9, q=2:     6 Q | min s_lb= 96 (ext= 56) | req_beta_DP=16 (ext=36)
+  m= 9, q=3:    55 Q | min s_lb= 72 (ext= 48) | req_beta_DP=19 (ext=27)
+  m= 9, q=4:   332 Q | min s_lb= 48 (ext= 40) | req_beta_DP=20 (ext=22)
+  m= 9, q=5:  1355 Q | min s_lb= 32 (ext= 32) | req_beta_DP=20 (ext=20)
+  m=10, q=1:     2 Q | min s_lb=120 (ext= 72) | req_beta_DP= 8 (ext=56)
+  m=10, q=2:    30 Q | min s_lb= 96 (ext= 64) | req_beta_DP=16 (ext=32)
+  m=10, q=3:   423 Q | min s_lb= 72 (ext= 56) | req_beta_DP=19 (ext=24)
+  m=11, q=1:     3 Q | min s_lb=120 (ext= 80) | req_beta_DP= 8 (ext=48)
+  m=11, q=2:   145 Q | min s_lb= 96 (ext= 72) | req_beta_DP=16 (ext=28)
+  m=11, q=3:  1845 Q | min s_lb= 72 (ext= 64) | req_beta_DP=19 (ext=22)
+  m=12, q=1:    21 Q | min s_lb=120 (ext= 88) | req_beta_DP= 8 (ext=40)
+  m=12, q=2:   416 Q | min s_lb= 96 (ext= 80) | req_beta_DP=16 (ext=24)
+  m=13, q=1:    30 Q | min s_lb=120 (ext= 96) | req_beta_DP= 8 (ext=32)
+  m=14, q=1:   120 Q | min s_lb=120 (ext=104) | req_beta_DP= 8 (ext=24)
+
+[OK] TOURS TESTIGO Y CERTIFICADO PRIMAL-DUAL c(9):
+  - Tour critico emparejamiento (m=9, q=5): SAME=0, ADJ=32 => beta >= 20
+  - Tour critico 3k-7 (m=9, q=4):           SAME=8, ADJ=40 => beta >= 20
+  - Tour optimo (m=16, q=0):                W=308 = OPT, a^(9)=128 = B
+  - Dual exacto (y_v=1/2, lambda=1) en 16110 aristas: LP = 180 + 128 = 308 = OPT(c(9))
+    Costes reducidos: 5310 ceros, 10800 positivos (min_pos=6, max=61)
+  - Independencia span(W, deg): NON-ADJ [0, 40, 1, 41] (da=0, dW=-2) vs SAME [0, 1, 2, 3] (da=-2, dW=-2)
+
+[OK] CONTRAEJEMPLO EXPLICITO A beta_min(k)=beta_match(k) EN c(11) (n=264, B=200):
+  - beta_match(11) = 25, pero el tour explicito T_odd^(11) (m=11, q=5) tiene:
+    SAME = 10, ADJ = 60, q = 5 => coste a beta=25 es 195 < 200!
+  - Esto demuestra beta_min(11) >= 26 = 3(11)-7 > 25 = beta_match(11) (y por el Teorema general, beta_min(11) = 26 exacto).
+
+[EXITO] Certificacion completa finalizada en 8.12s.
+        Guardado: /working_dir/c_336a2277809a6e52/artifacts/file_generation/ttl=63d/output/certificados_c9_y_general.json
