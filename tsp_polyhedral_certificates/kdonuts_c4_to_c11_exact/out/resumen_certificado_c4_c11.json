@@ -1,0 +1,557 @@
+{
+  "python_version": "3.12.10",
+  "instancias": {
+    "4": {
+      "k": 4,
+      "n": 40,
+      "b": 10,
+      "num_aristas": 780,
+      "LP_BS": 52,
+      "OPT_BS": 58,
+      "B": 18,
+      "beta_min_entero": 6,
+      "beta_min_real": "6",
+      "beta_raw": 11,
+      "dual": {
+        "y_v": "1/2",
+        "lambda": "1",
+        "ceros": 580,
+        "positivos": 200,
+        "min_pos": "5",
+        "max_rc": "10"
+      },
+      "cuatro_ciclos": {
+        "da_na": 0,
+        "dw_na": -2,
+        "da_sa": -2,
+        "dw_sa": -2
+      },
+      "T_opt": {
+        "W_total": 58,
+        "a_total": 18
+      },
+      "T_crit": {
+        "nombre": "T_match_even",
+        "a_en_beta_real": "18",
+        "a_en_beta_entero": 18,
+        "a_en_beta_entero_menos_1": 16,
+        "SAME_excess": 0,
+        "ADJ_count": 2,
+        "NONADJ_count": 2,
+        "NONADJ_edges": [
+          {
+            "u": 9,
+            "v": 29,
+            "bu": 0,
+            "bv": 2,
+            "W": 16,
+            "W_minus_1": 15
+          },
+          {
+            "u": 31,
+            "v": 11,
+            "bu": 3,
+            "bv": 1,
+            "W": 16,
+            "W_minus_1": 15
+          }
+        ]
+      }
+    },
+    "5": {
+      "k": 5,
+      "n": 60,
+      "b": 12,
+      "num_aristas": 1770,
+      "LP_BS": 80,
+      "OPT_BS": 92,
+      "B": 32,
+      "beta_min_entero": 8,
+      "beta_min_real": "8",
+      "beta_raw": 14,
+      "dual": {
+        "y_v": "1/2",
+        "lambda": "1",
+        "ceros": 1050,
+        "positivos": 720,
+        "min_pos": "6",
+        "max_rc": "17"
+      },
+      "cuatro_ciclos": {
+        "da_na": 0,
+        "dw_na": -2,
+        "da_sa": -2,
+        "dw_sa": -2
+      },
+      "T_opt": {
+        "W_total": 92,
+        "a_total": 32
+      },
+      "T_crit": {
+        "nombre": "T_odd",
+        "a_en_beta_real": "32",
+        "a_en_beta_entero": 32,
+        "a_en_beta_entero_menos_1": 30,
+        "SAME_excess": 4,
+        "ADJ_count": 3,
+        "NONADJ_count": 2,
+        "NONADJ_edges": [
+          {
+            "u": 25,
+            "v": 49,
+            "bu": 2,
+            "bv": 4,
+            "W": 20,
+            "W_minus_1": 19
+          },
+          {
+            "u": 47,
+            "v": 11,
+            "bu": 3,
+            "bv": 0,
+            "W": 20,
+            "W_minus_1": 19
+          }
+        ]
+      }
+    },
+    "6": {
+      "k": 6,
+      "n": 84,
+      "b": 14,
+      "num_aristas": 3486,
+      "LP_BS": 114,
+      "OPT_BS": 134,
+      "B": 50,
+      "beta_min_entero": 12,
+      "beta_min_real": "35/3",
+      "beta_raw": 17,
+      "dual": {
+        "y_v": "1/2",
+        "lambda": "1",
+        "ceros": 1722,
+        "positivos": 1764,
+        "min_pos": "5",
+        "max_rc": "24"
+      },
+      "cuatro_ciclos": {
+        "da_na": 0,
+        "dw_na": -2,
+        "da_sa": -2,
+        "dw_sa": -2
+      },
+      "T_opt": {
+        "W_total": 134,
+        "a_total": 50
+      },
+      "T_crit": {
+        "nombre": "T_match_even",
+        "a_en_beta_real": "50",
+        "a_en_beta_entero": 51,
+        "a_en_beta_entero_menos_1": 48,
+        "SAME_excess": 0,
+        "ADJ_count": 3,
+        "NONADJ_count": 3,
+        "NONADJ_edges": [
+          {
+            "u": 13,
+            "v": 41,
+            "bu": 0,
+            "bv": 2,
+            "W": 24,
+            "W_minus_1": 23
+          },
+          {
+            "u": 43,
+            "v": 71,
+            "bu": 3,
+            "bv": 5,
+            "W": 24,
+            "W_minus_1": 23
+          },
+          {
+            "u": 69,
+            "v": 15,
+            "bu": 4,
+            "bv": 1,
+            "W": 30,
+            "W_minus_1": 29
+          }
+        ]
+      }
+    },
+    "7": {
+      "k": 7,
+      "n": 112,
+      "b": 16,
+      "num_aristas": 6216,
+      "LP_BS": 154,
+      "OPT_BS": 184,
+      "B": 72,
+      "beta_min_entero": 14,
+      "beta_min_real": "14",
+      "beta_raw": 20,
+      "dual": {
+        "y_v": "1/2",
+        "lambda": "1",
+        "ceros": 2632,
+        "positivos": 3584,
+        "min_pos": "6",
+        "max_rc": "35"
+      },
+      "cuatro_ciclos": {
+        "da_na": 0,
+        "dw_na": -2,
+        "da_sa": -2,
+        "dw_sa": -2
+      },
+      "T_opt": {
+        "W_total": 184,
+        "a_total": 72
+      },
+      "T_crit": {
+        "nombre": "T_odd",
+        "a_en_beta_real": "72",
+        "a_en_beta_entero": 72,
+        "a_en_beta_entero_menos_1": 69,
+        "SAME_excess": 6,
+        "ADJ_count": 4,
+        "NONADJ_count": 3,
+        "NONADJ_edges": [
+          {
+            "u": 33,
+            "v": 65,
+            "bu": 2,
+            "bv": 4,
+            "W": 28,
+            "W_minus_1": 27
+          },
+          {
+            "u": 63,
+            "v": 97,
+            "bu": 3,
+            "bv": 6,
+            "W": 35,
+            "W_minus_1": 34
+          },
+          {
+            "u": 95,
+            "v": 15,
+            "bu": 5,
+            "bv": 0,
+            "W": 28,
+            "W_minus_1": 27
+          }
+        ]
+      }
+    },
+    "8": {
+      "k": 8,
+      "n": 144,
+      "b": 18,
+      "num_aristas": 10296,
+      "LP_BS": 200,
+      "OPT_BS": 242,
+      "B": 98,
+      "beta_min_entero": 18,
+      "beta_min_real": "35/2",
+      "beta_raw": 23,
+      "dual": {
+        "y_v": "1/2",
+        "lambda": "1",
+        "ceros": 3816,
+        "positivos": 6480,
+        "min_pos": "5",
+        "max_rc": "46"
+      },
+      "cuatro_ciclos": {
+        "da_na": 0,
+        "dw_na": -2,
+        "da_sa": -2,
+        "dw_sa": -2
+      },
+      "T_opt": {
+        "W_total": 242,
+        "a_total": 98
+      },
+      "T_crit": {
+        "nombre": "T_match_even",
+        "a_en_beta_real": "98",
+        "a_en_beta_entero": 100,
+        "a_en_beta_entero_menos_1": 96,
+        "SAME_excess": 0,
+        "ADJ_count": 4,
+        "NONADJ_count": 4,
+        "NONADJ_edges": [
+          {
+            "u": 17,
+            "v": 53,
+            "bu": 0,
+            "bv": 2,
+            "W": 32,
+            "W_minus_1": 31
+          },
+          {
+            "u": 55,
+            "v": 91,
+            "bu": 3,
+            "bv": 5,
+            "W": 32,
+            "W_minus_1": 31
+          },
+          {
+            "u": 89,
+            "v": 125,
+            "bu": 4,
+            "bv": 6,
+            "W": 32,
+            "W_minus_1": 31
+          },
+          {
+            "u": 127,
+            "v": 19,
+            "bu": 7,
+            "bv": 1,
+            "W": 32,
+            "W_minus_1": 31
+          }
+        ]
+      }
+    },
+    "9": {
+      "k": 9,
+      "n": 180,
+      "b": 20,
+      "num_aristas": 16110,
+      "LP_BS": 252,
+      "OPT_BS": 308,
+      "B": 128,
+      "beta_min_entero": 20,
+      "beta_min_real": "20",
+      "beta_raw": 26,
+      "dual": {
+        "y_v": "1/2",
+        "lambda": "1",
+        "ceros": 5310,
+        "positivos": 10800,
+        "min_pos": "6",
+        "max_rc": "61"
+      },
+      "cuatro_ciclos": {
+        "da_na": 0,
+        "dw_na": -2,
+        "da_sa": -2,
+        "dw_sa": -2
+      },
+      "T_opt": {
+        "W_total": 308,
+        "a_total": 128
+      },
+      "T_crit": {
+        "nombre": "T_odd",
+        "a_en_beta_real": "128",
+        "a_en_beta_entero": 128,
+        "a_en_beta_entero_menos_1": 124,
+        "SAME_excess": 8,
+        "ADJ_count": 5,
+        "NONADJ_count": 4,
+        "NONADJ_edges": [
+          {
+            "u": 41,
+            "v": 81,
+            "bu": 2,
+            "bv": 4,
+            "W": 36,
+            "W_minus_1": 35
+          },
+          {
+            "u": 79,
+            "v": 121,
+            "bu": 3,
+            "bv": 6,
+            "W": 45,
+            "W_minus_1": 44
+          },
+          {
+            "u": 119,
+            "v": 161,
+            "bu": 5,
+            "bv": 8,
+            "W": 45,
+            "W_minus_1": 44
+          },
+          {
+            "u": 159,
+            "v": 19,
+            "bu": 7,
+            "bv": 0,
+            "W": 36,
+            "W_minus_1": 35
+          }
+        ]
+      }
+    },
+    "10": {
+      "k": 10,
+      "n": 220,
+      "b": 22,
+      "num_aristas": 24090,
+      "LP_BS": 310,
+      "OPT_BS": 382,
+      "B": 162,
+      "beta_min_entero": 24,
+      "beta_min_real": "117/5",
+      "beta_raw": 29,
+      "dual": {
+        "y_v": "1/2",
+        "lambda": "1",
+        "ceros": 7150,
+        "positivos": 16940,
+        "min_pos": "5",
+        "max_rc": "76"
+      },
+      "cuatro_ciclos": {
+        "da_na": 0,
+        "dw_na": -2,
+        "da_sa": -2,
+        "dw_sa": -2
+      },
+      "T_opt": {
+        "W_total": 382,
+        "a_total": 162
+      },
+      "T_crit": {
+        "nombre": "T_match_even",
+        "a_en_beta_real": "162",
+        "a_en_beta_entero": 165,
+        "a_en_beta_entero_menos_1": 160,
+        "SAME_excess": 0,
+        "ADJ_count": 5,
+        "NONADJ_count": 5,
+        "NONADJ_edges": [
+          {
+            "u": 21,
+            "v": 65,
+            "bu": 0,
+            "bv": 2,
+            "W": 40,
+            "W_minus_1": 39
+          },
+          {
+            "u": 67,
+            "v": 111,
+            "bu": 3,
+            "bv": 5,
+            "W": 40,
+            "W_minus_1": 39
+          },
+          {
+            "u": 109,
+            "v": 153,
+            "bu": 4,
+            "bv": 6,
+            "W": 40,
+            "W_minus_1": 39
+          },
+          {
+            "u": 155,
+            "v": 199,
+            "bu": 7,
+            "bv": 9,
+            "W": 40,
+            "W_minus_1": 39
+          },
+          {
+            "u": 197,
+            "v": 23,
+            "bu": 8,
+            "bv": 1,
+            "W": 50,
+            "W_minus_1": 49
+          }
+        ]
+      }
+    },
+    "11": {
+      "k": 11,
+      "n": 264,
+      "b": 24,
+      "num_aristas": 34716,
+      "LP_BS": 374,
+      "OPT_BS": 464,
+      "B": 200,
+      "beta_min_entero": 26,
+      "beta_min_real": "26",
+      "beta_raw": 32,
+      "dual": {
+        "y_v": "1/2",
+        "lambda": "1",
+        "ceros": 9372,
+        "positivos": 25344,
+        "min_pos": "6",
+        "max_rc": "95"
+      },
+      "cuatro_ciclos": {
+        "da_na": 0,
+        "dw_na": -2,
+        "da_sa": -2,
+        "dw_sa": -2
+      },
+      "T_opt": {
+        "W_total": 464,
+        "a_total": 200
+      },
+      "T_crit": {
+        "nombre": "T_odd",
+        "a_en_beta_real": "200",
+        "a_en_beta_entero": 200,
+        "a_en_beta_entero_menos_1": 195,
+        "SAME_excess": 10,
+        "ADJ_count": 6,
+        "NONADJ_count": 5,
+        "NONADJ_edges": [
+          {
+            "u": 49,
+            "v": 97,
+            "bu": 2,
+            "bv": 4,
+            "W": 44,
+            "W_minus_1": 43
+          },
+          {
+            "u": 95,
+            "v": 145,
+            "bu": 3,
+            "bv": 6,
+            "W": 55,
+            "W_minus_1": 54
+          },
+          {
+            "u": 143,
+            "v": 193,
+            "bu": 5,
+            "bv": 8,
+            "W": 55,
+            "W_minus_1": 54
+          },
+          {
+            "u": 191,
+            "v": 241,
+            "bu": 7,
+            "bv": 10,
+            "W": 55,
+            "W_minus_1": 54
+          },
+          {
+            "u": 239,
+            "v": 23,
+            "bu": 9,
+            "bv": 0,
+            "W": 44,
+            "W_minus_1": 43
+          }
+        ]
+      }
+    }
+  }
+}

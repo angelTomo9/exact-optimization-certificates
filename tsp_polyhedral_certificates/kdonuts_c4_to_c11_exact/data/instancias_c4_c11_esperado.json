@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "familia": "Boyd-Sebo k-donuts c(k)",
+    "rango_k": [4, 5, 6, 7, 8, 9, 10, 11],
+    "teorema_principal": "a^(k)^T x >= 2(k-1)^2 con beta_min(k) = 3k-6 (k par) y 3k-7 (k impar)",
+    "nota_congelacion": "Tabla de referencia congelada. El script src/verificar_paquete_kdonuts.py falla mediante assert si cualquier cifra certificada cambia."
+  },
+  "instancias": {
+    "4": {
+      "n": 40, "b": 10, "num_aristas": 780, "LP_BS": 52, "OPT_BS": 58, "B": 18,
+      "beta_min_entero": 6, "beta_min_real": "6", "beta_raw": 11,
+      "dual_ceros": 580, "dual_positivos": 200, "dual_min_pos": "5", "dual_max_rc": "10",
+      "T_crit_nombre": "T_match_even", "T_crit_a_en_beta": 18, "T_crit_a_en_beta_menos_1": 16,
+      "T_crit_SAME": 0, "T_crit_ADJ_cnt": 2, "T_crit_NONADJ_cnt": 2
+    },
+    "5": {
+      "n": 60, "b": 12, "num_aristas": 1770, "LP_BS": 80, "OPT_BS": 92, "B": 32,
+      "beta_min_entero": 8, "beta_min_real": "8", "beta_raw": 14,
+      "dual_ceros": 1050, "dual_positivos": 720, "dual_min_pos": "6", "dual_max_rc": "17",
+      "T_crit_nombre": "T_odd", "T_crit_a_en_beta": 32, "T_crit_a_en_beta_menos_1": 30,
+      "T_crit_SAME": 4, "T_crit_ADJ_cnt": 3, "T_crit_NONADJ_cnt": 2
+    },
+    "6": {
+      "n": 84, "b": 14, "num_aristas": 3486, "LP_BS": 114, "OPT_BS": 134, "B": 50,
+      "beta_min_entero": 12, "beta_min_real": "35/3", "beta_raw": 17,
+      "dual_ceros": 1722, "dual_positivos": 1764, "dual_min_pos": "5", "dual_max_rc": "24",
+      "T_crit_nombre": "T_match_even", "T_crit_a_en_beta": 51, "T_crit_a_en_beta_menos_1": 48,
+      "T_crit_SAME": 0, "T_crit_ADJ_cnt": 3, "T_crit_NONADJ_cnt": 3
+    },
+    "7": {
+      "n": 112, "b": 16, "num_aristas": 6216, "LP_BS": 154, "OPT_BS": 184, "B": 72,
+      "beta_min_entero": 14, "beta_min_real": "14", "beta_raw": 20,
+      "dual_ceros": 2632, "dual_positivos": 3584, "dual_min_pos": "6", "dual_max_rc": "35",
+      "T_crit_nombre": "T_odd", "T_crit_a_en_beta": 72, "T_crit_a_en_beta_menos_1": 69,
+      "T_crit_SAME": 6, "T_crit_ADJ_cnt": 4, "T_crit_NONADJ_cnt": 3
+    },
+    "8": {
+      "n": 144, "b": 18, "num_aristas": 10296, "LP_BS": 200, "OPT_BS": 242, "B": 98,
+      "beta_min_entero": 18, "beta_min_real": "35/2", "beta_raw": 23,
+      "dual_ceros": 3816, "dual_positivos": 6480, "dual_min_pos": "5", "dual_max_rc": "46",
+      "T_crit_nombre": "T_match_even", "T_crit_a_en_beta": 100, "T_crit_a_en_beta_menos_1": 96,
+      "T_crit_SAME": 0, "T_crit_ADJ_cnt": 4, "T_crit_NONADJ_cnt": 4
+    },
+    "9": {
+      "n": 180, "b": 20, "num_aristas": 16110, "LP_BS": 252, "OPT_BS": 308, "B": 128,
+      "beta_min_entero": 20, "beta_min_real": "20", "beta_raw": 26,
+      "dual_ceros": 5310, "dual_positivos": 10800, "dual_min_pos": "6", "dual_max_rc": "61",
+      "T_crit_nombre": "T_odd", "T_crit_a_en_beta": 128, "T_crit_a_en_beta_menos_1": 124,
+      "T_crit_SAME": 8, "T_crit_ADJ_cnt": 5, "T_crit_NONADJ_cnt": 4
+    },
+    "10": {
+      "n": 220, "b": 22, "num_aristas": 24090, "LP_BS": 310, "OPT_BS": 382, "B": 162,
+      "beta_min_entero": 24, "beta_min_real": "117/5", "beta_raw": 29,
+      "dual_ceros": 7150, "dual_positivos": 16940, "dual_min_pos": "5", "dual_max_rc": "76",
+      "T_crit_nombre": "T_match_even", "T_crit_a_en_beta": 165, "T_crit_a_en_beta_menos_1": 160,
+      "T_crit_SAME": 0, "T_crit_ADJ_cnt": 5, "T_crit_NONADJ_cnt": 5
+    },
+    "11": {
+      "n": 264, "b": 24, "num_aristas": 34716, "LP_BS": 374, "OPT_BS": 464, "B": 200,
+      "beta_min_entero": 26, "beta_min_real": "26", "beta_raw": 32,
+      "dual_ceros": 9372, "dual_positivos": 25344, "dual_min_pos": "6", "dual_max_rc": "95",
+      "T_crit_nombre": "T_odd", "T_crit_a_en_beta": 200, "T_crit_a_en_beta_menos_1": 195,
+      "T_crit_SAME": 10, "T_crit_ADJ_cnt": 6, "T_crit_NONADJ_cnt": 5
+    }
+  }
+}

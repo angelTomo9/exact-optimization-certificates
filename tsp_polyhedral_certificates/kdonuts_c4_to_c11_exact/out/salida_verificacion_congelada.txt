@@ -1,0 +1,14 @@
+Python: 3.11.2 | Paquete congelado Boyd-Sebo k-donuts (k=4..11)
+Archivo de referencia: data/instancias_c4_c11_esperado.json
+
+[PASS] c( 4): n= 40, E=  780 | OPT= 58, B= 18 | beta_R=    6, beta_Z= 6 (<11) | rc:  580 ceros,   200 pos (min=5, max=10) | T_match_even: a(beta_R)=18, a(beta_Z)=18, a(beta_Z-1)=16 < 18 | D_0 P*(s,t) OK
+[PASS] c( 5): n= 60, E= 1770 | OPT= 92, B= 32 | beta_R=    8, beta_Z= 8 (<14) | rc: 1050 ceros,   720 pos (min=6, max=17) | T_odd: a(beta_R)=32, a(beta_Z)=32, a(beta_Z-1)=30 < 32 | D_0 P*(s,t) OK
+[PASS] c( 6): n= 84, E= 3486 | OPT=134, B= 50 | beta_R= 35/3, beta_Z=12 (<17) | rc: 1722 ceros,  1764 pos (min=5, max=24) | T_match_even: a(beta_R)=50, a(beta_Z)=51, a(beta_Z-1)=48 < 50 | D_0 P*(s,t) OK
+[PASS] c( 7): n=112, E= 6216 | OPT=184, B= 72 | beta_R=   14, beta_Z=14 (<20) | rc: 2632 ceros,  3584 pos (min=6, max=35) | T_odd: a(beta_R)=72, a(beta_Z)=72, a(beta_Z-1)=69 < 72 | D_0 P*(s,t) OK
+[PASS] c( 8): n=144, E=10296 | OPT=242, B= 98 | beta_R= 35/2, beta_Z=18 (<23) | rc: 3816 ceros,  6480 pos (min=5, max=46) | T_match_even: a(beta_R)=98, a(beta_Z)=100, a(beta_Z-1)=96 < 98 | D_0 P*(s,t) OK
+[PASS] c( 9): n=180, E=16110 | OPT=308, B=128 | beta_R=   20, beta_Z=20 (<26) | rc: 5310 ceros, 10800 pos (min=6, max=61) | T_odd: a(beta_R)=128, a(beta_Z)=128, a(beta_Z-1)=124 < 128 | D_0 P*(s,t) OK
+[PASS] c(10): n=220, E=24090 | OPT=382, B=162 | beta_R=117/5, beta_Z=24 (<29) | rc: 7150 ceros, 16940 pos (min=5, max=76) | T_match_even: a(beta_R)=162, a(beta_Z)=165, a(beta_Z-1)=160 < 162 | D_0 P*(s,t) OK
+[PASS] c(11): n=264, E=34716 | OPT=464, B=200 | beta_R=   26, beta_Z=26 (<32) | rc: 9372 ceros, 25344 pos (min=6, max=95) | T_odd: a(beta_R)=200, a(beta_Z)=200, a(beta_Z-1)=195 < 200 | D_0 P*(s,t) OK
+
+[EXITO] 100% de las aserciones de regresion y certificados superados para c(4)..c(11) en 0.80s.
+        Resumen guardado en: out/resumen_certificado_c4_c11.json
