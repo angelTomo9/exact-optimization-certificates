@@ -1,0 +1,393 @@
+{
+  "canonical_L11": {
+    "L": 11,
+    "X": [
+      3,
+      3,
+      4,
+      4,
+      4,
+      4
+    ],
+    "Y": [
+      5,
+      7,
+      7,
+      7,
+      7
+    ],
+    "K": 7,
+    "OPT_union": 5,
+    "Q": 2,
+    "n_patterns": 14,
+    "frontier": [
+      {
+        "q": 0,
+        "bins": 7,
+        "mixed": 0,
+        "plan": [
+          {
+            "mult": 4,
+            "X": [],
+            "Y": [
+              7
+            ],
+            "mixed": false
+          },
+          {
+            "mult": 1,
+            "X": [],
+            "Y": [
+              5
+            ],
+            "mixed": false
+          },
+          {
+            "mult": 2,
+            "X": [
+              3,
+              4,
+              4
+            ],
+            "Y": [],
+            "mixed": false
+          }
+        ],
+        "supported": true,
+        "lambda_interval": [
+          0.4,
+          null
+        ]
+      },
+      {
+        "q": 1,
+        "bins": 6,
+        "mixed": 3,
+        "plan": [
+          {
+            "mult": 1,
+            "X": [],
+            "Y": [
+              7
+            ],
+            "mixed": false
+          },
+          {
+            "mult": 1,
+            "X": [],
+            "Y": [
+              5
+            ],
+            "mixed": false
+          },
+          {
+            "mult": 2,
+            "X": [
+              4
+            ],
+            "Y": [
+              7
+            ],
+            "mixed": true
+          },
+          {
+            "mult": 1,
+            "X": [
+              3
+            ],
+            "Y": [
+              7
+            ],
+            "mixed": true
+          },
+          {
+            "mult": 1,
+            "X": [
+              3,
+              4,
+              4
+            ],
+            "Y": [],
+            "mixed": false
+          }
+        ],
+        "supported": false,
+        "lambda_interval": null
+      },
+      {
+        "q": 2,
+        "bins": 5,
+        "mixed": 5,
+        "plan": [
+          {
+            "mult": 4,
+            "X": [
+              4
+            ],
+            "Y": [
+              7
+            ],
+            "mixed": true
+          },
+          {
+            "mult": 1,
+            "X": [
+              3,
+              3
+            ],
+            "Y": [
+              5
+            ],
+            "mixed": true
+          }
+        ],
+        "supported": true,
+        "lambda_interval": [
+          0.0,
+          0.4
+        ]
+      }
+    ]
+  },
+  "parametric_audit": [
+    {
+      "caso": "Canonico",
+      "L": 11,
+      "a": 3,
+      "b": 4,
+      "condiciones_exactas": true,
+      "C1_C4": true,
+      "sin_soporte": true,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "caso": "Frontera a=L/4",
+      "L": 24,
+      "a": 6,
+      "b": 9,
+      "condiciones_exactas": true,
+      "C1_C4": true,
+      "sin_soporte": true,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "caso": "Interior a<L/4 (2a>b)",
+      "L": 100,
+      "a": 20,
+      "b": 35,
+      "condiciones_exactas": true,
+      "C1_C4": true,
+      "sin_soporte": true,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "caso": "Interior 2a<b",
+      "L": 100,
+      "a": 17,
+      "b": 35,
+      "condiciones_exactas": true,
+      "C1_C4": true,
+      "sin_soporte": true,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "caso": "Frontera a+2b=L",
+      "L": 100,
+      "a": 22,
+      "b": 39,
+      "condiciones_exactas": true,
+      "C1_C4": true,
+      "sin_soporte": true,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "caso": "Escala real",
+      "L": 1000,
+      "a": 170,
+      "b": 340,
+      "condiciones_exactas": true,
+      "C1_C4": true,
+      "sin_soporte": true,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "caso": "Falla 2a+2b=L",
+      "L": 100,
+      "a": 15,
+      "b": 35,
+      "condiciones_exactas": false,
+      "C1_C4": false,
+      "sin_soporte": false,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "caso": "Falla 3b=L",
+      "L": 15,
+      "a": 4,
+      "b": 5,
+      "condiciones_exactas": false,
+      "C1_C4": false,
+      "sin_soporte": false,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "caso": "Falla a=b",
+      "L": 13,
+      "a": 4,
+      "b": 4,
+      "condiciones_exactas": false,
+      "C1_C4": false,
+      "sin_soporte": false,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "caso": "Falla a+2b>L",
+      "L": 11,
+      "a": 4,
+      "b": 4.1,
+      "condiciones_exactas": false,
+      "C1_C4": false,
+      "sin_soporte": false,
+      "frontera": [
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    }
+  ],
+  "adversarial_summary": {
+    "seed_2026_n": 1500,
+    "seed_12345_n": 1200,
+    "total_11piece_tested": 2700,
+    "non_parametric_unsupported_found": 53,
+    "C1_C4_mismatches": 0,
+    "le10_random_seed42_n": 400,
+    "le10_unsupported_found": 0
+  }
+}

@@ -1,0 +1,11 @@
+caso,L,a,b,condiciones_exactas,C1_C4,sin_soporte,frontera
+Canonico,11,3,4,True,True,True,"[(7, 0), (6, 3), (5, 5)]"
+Frontera a=L/4,24,6,9,True,True,True,"[(7, 0), (6, 3), (5, 5)]"
+Interior a<L/4 (2a>b),100,20,35,True,True,True,"[(7, 0), (6, 3), (5, 5)]"
+Interior 2a<b,100,17,35,True,True,True,"[(7, 0), (6, 3), (5, 5)]"
+Frontera a+2b=L,100,22,39,True,True,True,"[(7, 0), (6, 3), (5, 5)]"
+Escala real,1000,170,340,True,True,True,"[(7, 0), (6, 3), (5, 5)]"
+Falla 2a+2b=L,100,15,35,False,False,False,"[(7, 0), (6, 2), (5, 5)]"
+Falla 3b=L,15,4,5,False,False,False,"[(7, 0), (6, 2), (5, 5)]"
+Falla a=b,13,4,4,False,False,False,"[(7, 0), (6, 2), (5, 5)]"
+Falla a+2b>L,11,4,4.1,False,False,False,"[(7, 0), (6, 2), (5, 5)]"

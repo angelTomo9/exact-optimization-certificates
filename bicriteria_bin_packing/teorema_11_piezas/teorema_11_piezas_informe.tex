@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\renewcommand{\proofname}{Demostraci\'on}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{15,118,110}
+\definecolor{accent}{RGB}{185,28,28}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{corollary}[theorem]{Corolario}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observación}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{Minimalidad en 11 Piezas y Caracterización Completa de Fronteras Eficientes sin Soporte en Empaquetado Bicriterio de Dos Colores}}
+\author{Angel Moreno Gutierrez\\
+\small ORCID: \href{https://orcid.org/0009-0007-3643-4328}{0009-0007-3643-4328}}
+\date{Diciembre de 2026 \quad(\textit{Informe técnico independiente; sin revisión por pares})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Estudiamos el problema bicriterio de empaquetado unidimensional con dos lotes (colores) $X$ e $Y$ de piezas indivisibles de longitudes reales positivas acotadas por la capacidad común $L$, minimizando simultáneamente el número de barras ocupadas $b$ y el número de barras mixtas $m$. Demostramos para longitudes reales arbitrarias que el número mínimo de piezas para que exista un punto Pareto eficiente sin soporte (no seleccionable por ninguna suma ponderada $b+\lambda m$ con $\lambda\ge 0$, admitiendo empates) es exactamente $11$. Además, demostramos una caracterización necesaria y suficiente de todas las instancias mínimas de $11$ piezas mediante cuatro condiciones combinatorias exactas (\textbf{C1--C4}), así como la caracterización exacta de la familia paramétrica $X=(a,a,b,b,b,b)$, $Y=(L-2a,L-b,L-b,L-b,L-b)$ bajo las desigualdades $3b>L$, $a+2b\le L$ y $2a+2b>L$. Precisamos la relación exacta entre esta formulación y el \textit{Bin Packing Problem with Minimum Color Fragmentation} (BPPMCF) para dos colores, documentamos las fuentes bibliográficas directas y los límites de verificación de prioridad, y acompañamos el manuscrito de código independiente de verificación numérica por MILP y comprobación entera exacta independiente.
+\end{abstract}
+
+\takeaway{Transparencia metodológica y estado de publicación}{Este documento es un informe técnico independiente elaborado con asistencia explícita de modelos de inteligencia artificial (ChatGPT en dirección matemática y formulación de conjeturas; Gemini en auditoría formal, verificación por MILP y comprobación entera exacta, búsqueda bibliográfica y composición). No ha sido sometido a revisión por pares ni afirma prioridad bibliográfica absoluta; el texto completo de Barkel et al.\ (2026) no fue accesible por restricción editorial.}
+
+\section{Definiciones y formulación}
+
+\begin{definition}[Instancia y frontera bicriterio]
+Sea $L>0$ la capacidad de barras idénticas. Una instancia consta de dos multiconjuntos finitos $X$ e $Y$ de piezas indivisibles con longitudes en $(0,L]$. Un \emph{plan factible} particiona el multiconjunto $X\cup Y$ en barras cuya suma de longitudes no excede $L$. Una barra es \emph{pura} si contiene piezas de un solo lote y \emph{mixta} si contiene al menos una pieza de $X$ y al menos una de $Y$. Denotamos:
+\[
+K = \mathrm{OPT}(X) + \mathrm{OPT}(Y), \qquad Q = K - \mathrm{OPT}(X\cup Y),
+\]
+donde $\mathrm{OPT}(\cdot)$ es el mínimo número de barras para empaquetar un multiconjunto. Para cada entero $q\in\{0,1,\dots,Q\}$, definimos $f(q)$ como el mínimo número de barras mixtas entre todos los planes factibles que ocupan exactamente $b = K-q$ barras.
+\end{definition}
+
+\begin{definition}[Punto sin soporte]
+El punto $(K-q, f(q))$ de la frontera eficiente es \emph{soportado} si existe $\lambda\ge 0$ tal que
+\[
+(K-q) + \lambda f(q) \le (K-q') + \lambda f(q') \qquad \forall\, q'\in\{0,\dots,Q\},
+\]
+admitiendo empates. En caso contrario, $(K-q, f(q))$ es un punto eficiente \emph{sin soporte}. Equivalentemente, existe un punto sin soporte si y solo si los incrementos $\Delta_q := f(q)-f(q-1)$ ($q=1,\dots,Q$) no son no decrecientes, esto es, existe $k\in\{2,\dots,Q\}$ tal que $\Delta_k < \Delta_{k-1}$.
+\end{definition}
+
+\section{Cotas de incrementos y teorema de minimalidad en 11 piezas}
+
+\begin{lemma}[Incrementos mínimos]\label{lem:inc}
+Para toda instancia con longitudes reales en $(0,L]$:
+\begin{enumerate}
+  \item $f(0)=0$, $\Delta_1 = f(1)-f(0) \ge 1$, y en general $\Delta_q \ge 1$ para todo $q\ge 1$ (luego $f(q)\ge q$).
+  \item $\Delta_q = f(q)-f(q-1) \ge 2$ para todo $q\ge 2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Partiendo de un plan óptimo en $K-q$ barras con $f(q)\ge 1$ mixtas, dividir una barra mixta en sus partes de $X$ e $Y$ produce un plan factible de $K-q+1$ barras con $f(q)-1$ mixtas, luego $f(q-1)\le f(q)-1$.
+
+(2) Para $q\ge 2$, tenemos $f(q)\ge q\ge 2$. Sean $B_1,B_2$ dos barras mixtas de un plan óptimo en $K-q$ barras, con sumas $(x_1,y_1)$ y $(x_2,y_2)$ por color. Como $(x_1+x_2)+(y_1+y_2)\le 2L$, se cumple $\min(x_1+x_2,y_1+y_2)\le L$. Ese color se reúne en una única barra pura y el otro en a lo sumo dos barras puras. Así sustituimos $2$ barras mixtas por $3$ barras puras ($\Delta b=+1$, $\Delta m=-2$), probando $f(q-1)\le f(q)-2$.
+\end{proof}
+
+\begin{theorem}[Minimalidad exacta en 11 piezas]\label{thm:11}
+Toda instancia con $|X|+|Y|\le 10$ piezas de longitudes reales positivas tiene frontera completamente soportada (convexa). Existen instancias con $|X|+|Y|=11$ que poseen un punto eficiente sin soporte.
+\end{theorem}
+\begin{proof}
+Supongamos por contradicción que existe un punto sin soporte con $|X|+|Y|\le 10$. Entonces existe $k\in\{2,\dots,Q\}$ con $\Delta_k < \Delta_{k-1}$. Por el Lema~\ref{lem:inc}, $\Delta_k\ge 2$; al ser entero, $\Delta_{k-1}\ge 3$, y por tanto
+\[
+f(k) = f(k-2) + \Delta_{k-1} + \Delta_k \ge 0 + 3 + 2 = 5.
+\]
+Como cada barra mixta contiene al menos dos piezas, hacen falta al menos $10$ piezas, descartando $|X|+|Y|\le 9$. Con exactamente $10$ piezas, $f(k)\ge 5$ fuerza $f(k)=5$ con cinco parejas mixtas ($|X|=|Y|=5$), $f(k-2)=0$, $k=2$, $K=7$, $f(1)=3$ y $f(2)=5$.
+
+Si existiese una terna monocroma factible (sin pérdida de generalidad $\{x_1,x_2,x_3\}\subseteq X$), empaquetar dicha terna en $1$ barra pura, sus tres parejas de $Y$ en $3$ barras puras individuales y mantener las otras $2$ parejas mixtas produce $1+3+2=6=K-1$ barras con solo $2$ mixtas, contradiciendo $f(1)=3$.
+
+Sin ternas monocromas factibles, el plan separado óptimo de $K=7$ barras consta exclusivamente de parejas puras y piezas sueltas: contiene exactamente $10-7=3$ parejas puras (emparejamiento $M_{\mathrm{pure}}$) y $4$ piezas sueltas. Considérese la unión $M_{\mathrm{mix}}\cup M_{\mathrm{pure}}$ sobre los $10$ vértices, donde $M_{\mathrm{mix}}$ es el emparejamiento perfecto de las $5$ parejas mixtas (disjunto en aristas de $M_{\mathrm{pure}}$). Los $4$ vértices libres de $M_{\mathrm{pure}}$ tienen grado $1$ y los otros $6$ tienen grado $2$, por lo que $M_{\mathrm{mix}}\cup M_{\mathrm{pure}}$ se descompone en exactamente dos caminos alternantes $P_1,P_2$ (cada uno empieza y termina en aristas de $M_{\mathrm{mix}}$) más eventuales ciclos pares. Sean $m_1,m_2\ge 1$ las aristas mixtas de $P_1$ y $P_2$; como $m_1+m_2\le 5$, sin pérdida de generalidad $m_1\le 2$. \textbf{Aplicando $P_1$ desde el plan separado $M_{\mathrm{pure}}$}, sustituimos sus $m_1-1$ parejas puras y sus $2$ extremos sueltos ($m_1+1$ barras puras) por las $m_1$ parejas mixtas de $P_1$. Obtenemos $7-(m_1+1)+m_1=6$ barras con $m_1\le 2$ mixtas, contradiciendo $f(1)=3$.
+
+La existencia para $11$ piezas queda demostrada por la instancia canónica $L=11$, $X=(3,3,4,4,4,4)$, $Y=(5,7,7,7,7)$, verificada exactamente en la Tabla~\ref{tab:canon}.
+\end{proof}
+
+\section{Teorema de caracterización completa de todas las instancias de 11 piezas}
+
+\begin{theorem}[Caracterización exacta para $|X|+|Y|=11$]\label{thm:char}
+Sea $(L,X,Y)$ una instancia con $|X|+|Y|=11$ y longitudes reales en $(0,L]$. Tras intercambiar los nombres de $X$ e $Y$ si procede, $(L,X,Y)$ posee un punto eficiente sin soporte si y solo si $|X|=6$, $|Y|=5$ y, definiendo las holguras $r_i := L-y_i$ ordenadas $r_1\ge r_2\ge r_3\ge r_4\ge r_5\ge 0$, se cumplen simultáneamente:
+\begin{description}
+  \item[\textbf{C1.}] Ninguna pareja de piezas de $Y$ cabe en una barra ($y_i+y_j>L$ para todo $i\neq j$).
+  \item[\textbf{C2.}] $X$ cabe en dos barras de capacidad $L$.
+  \item[\textbf{C3.}] $X$ cabe en cinco recipientes de capacidades $(r_1,r_2,r_3,r_4,r_5)$.
+  \item[\textbf{C4.}] $X$ no cabe en tres recipientes de capacidades $(L,r_1,r_2)$.
+\end{description}
+\end{theorem}
+
+\begin{proof}
+\textbf{Suficiencia ($\Leftarrow$).} Por \textbf{C1}, $\mathrm{OPT}(Y)=5$ y todo plan de $X\cup Y$ requiere al menos $5$ barras. Por \textbf{C3}, colocando cada $y_i$ en el recipiente $r_i$ con las piezas de $X$ asignadas, se obtiene un plan factible de $5$ barras, luego $\mathrm{OPT}(X\cup Y)=5$. Por \textbf{C2}, $\mathrm{OPT}(X)\le 2$; además $\mathrm{OPT}(X)\ge 2$ porque si $X$ cupiese en una barra de capacidad $L$ también cabría en $(L,r_1,r_2)$, contradiciendo \textbf{C4}. Por tanto $K=2+5=7$ y $Q=2$. En cualquier plan de $6$ barras, \textbf{C1} fuerza a las $5$ piezas de $Y$ a ocupar $5$ barras distintas, dejando a lo sumo $1$ barra pura de $X$. Si hubiese $\le 2$ barras mixtas, las piezas de $X$ cabrían en $1$ barra de capacidad $L$ y a lo sumo $2$ holguras $r_a,r_b\le r_1,r_2$, contradiciendo \textbf{C4}. Luego $f(1)\ge 3$. Por el Lema~\ref{lem:inc}(2), $f(2)\ge f(1)+2\ge 5$; como hay solo $5$ barras en $q=2$, necesariamente $f(1)=3$ y $f(2)=5$. La frontera es $(7,0),(6,3),(5,5)$ y $(6,3)$ carece de soporte.
+
+\textbf{Necesidad ($\Rightarrow$).} Como en el Teorema~\ref{thm:11}, una frontera no convexa exige $\Delta_k\ge 2$ y $\Delta_{k-1}\ge 3$ para algún $k\ge 2$. Si $k\ge 3$, entonces $f(k)\ge f(1)+3+2\ge 6$, imposible con $11$ piezas. Si $Q\ge 3$ con $k=2$, entonces $f(3)\ge f(2)+2\ge 7$, también imposible. Por tanto $Q=2$, $f(0)=0$, $f(1)=3$ y $f(2)=5$. En un plan óptimo de $K-2$ barras con $5$ barras mixtas caben solo dos estructuras:
+
+\emph{Caso 1: cinco parejas mixtas y una pieza pura suelta $x_0$ ($K=8$, $|X|=6,|Y|=5$).}
+Si existe una terna monocroma factible que contiene a $x_0$, digamos $\{x_0,x_1,x_2\}$, empaquetarla en $1$ barra pura junto con las $2$ parejas de $Y$ correspondientes como puras y las $3$ parejas mixtas restantes da $6=K-2$ barras con $3$ mixtas, contradiciendo $f(2)=5$. Si existe una terna monocroma sin $x_0$, reorganizar sus $3$ parejas mixtas en $1+3=4$ barras puras, mantener $x_0$ y las $2$ parejas mixtas restantes da $7=K-1$ barras con $2$ mixtas, contradiciendo $f(1)=3$. Sin ternas monocromas, el plan separado óptimo de $K=8$ barras usa exactamente $11-8=3$ parejas puras ($M_{\mathrm{pure}}$) y $5$ piezas sueltas. Consideremos $M_{\mathrm{mix}}\cup M_{\mathrm{pure}}$ sobre los $11$ vértices:
+\begin{itemize}
+  \item Si $x_0$ es libre en $M_{\mathrm{pure}}$, los $10$ vértices restantes reproducen exactamente el argumento del Teorema~\ref{thm:11}: existen dos caminos alternantes con $m_1+m_2\le 5$, luego $\min(m_1,m_2)\le 2$, y aplicar el más corto desde $M_{\mathrm{pure}}$ da $7$ barras con $\le 2$ mixtas.
+  \item Si $x_0$ está emparejado en $M_{\mathrm{pure}}$, los vértices de grado $1$ en $M_{\mathrm{mix}}\cup M_{\mathrm{pure}}$ son exactamente $x_0$ (incidente a una arista pura) más los $5$ vértices libres de $M_{\mathrm{pure}}$ (incidentes a aristas mixtas). El grafo se descompone en $3$ caminos alternantes (más eventuales ciclos pares): un camino $P_0$ de $x_0$ a un vértice libre con igual número $m_0\ge 1$ de aristas puras y mixtas, y dos caminos $P_1,P_2$ que empiezan y terminan en aristas de $M_{\mathrm{mix}}$, con $m_1,m_2\ge 1$ aristas mixtas. Como $m_0+m_1+m_2\le 5$, resulta $m_1+m_2\le 4$, luego $\min(m_1,m_2)\le 2$. Aplicando el más corto de $P_1,P_2$ desde $M_{\mathrm{pure}}$ obtenemos $7$ barras con $\le 2$ mixtas, contradiciendo $f(1)=3$.
+\end{itemize}
+Así el Caso 1 es imposible.
+
+\emph{Caso 2: cuatro parejas mixtas y una terna mixta ($K=7$).}
+Intercambiando los colores si es necesario, la terna es de tipo $XXY$, luego $|X|=6$ y $|Y|=5$. Escribimos las $5$ barras del óptimo conjunto como $(X_i,Y_i)$ ($i=1,\dots,5$), con $|X_1|=2$, $|X_2|=\dots=|X_5|=1$ y $|Y_i|=1$. Para todo par $i\neq j$, la suma de longitudes es $\le 2L$, luego al menos uno de $X_i\cup X_j$ o $Y_i\cup Y_j$ cabe en $L$. Si ambos cupiesen, sustituir las barras $i,j$ por esas dos barras puras daría $5$ barras con $3$ mixtas, contradiciendo $f(2)=5$. Coloreamos pues cada arista $\{i,j\}$ de $K_5$ de \emph{rojo} si cabe $X_i\cup X_j$ y de \emph{azul} si cabe $Y_i\cup Y_j$. Si dos aristas incidentes $\{i,j\}$ (roja) y $\{j,k\}$ (azul) tuviesen distinto color, reemplazaríamos las tres barras $i,j,k$ por las cuatro barras puras $X_i\cup X_j$, $Y_j\cup Y_k$, $Y_i$ y $X_k$, conservando las otras $2$ mixtas: $6$ barras con $2$ mixtas, contradiciendo $f(1)=3$. Por tanto $K_5$ es monocromático.
+
+\emph{Orientación azul (todos los pares $Y$ caben, ningún par $X_i\cup X_j$ cabe):} Ninguna terna de $Y$ puede caber en $L$, pues sustituir sus $3$ barras por $1$ terna pura de $Y$ y $3$ puras de $X$ daría $6$ barras con $2$ mixtas. Así $\mathrm{OPT}(Y)=3$, y como $K=7$, $\mathrm{OPT}(X)=4$. Las cuatro piezas individuales $X_2,X_3,X_4,X_5$ son incompatibles dos a dos, por lo que ocupan $4$ barras distintas en cualquier óptimo de $4$ barras para $X$. Las dos piezas restantes de $X_1$ caben a lo sumo en $2$ de esas barras, dejando al menos $2$ barras que contienen únicamente una pieza $X_i$ ($i\in\{2,3,4,5\}$). Al incorporar su pareja original $Y_i$ en esa barra y emparejar las otras $4$ piezas de $Y$ en $2$ barras puras (todas compatibles dos a dos), obtenemos $1$ barra mixta, $3$ puras de $X$ y $2$ puras de $Y$: $6$ barras con $1$ mixta, contradiciendo $f(1)=3$.
+
+\emph{Orientación roja (ningún par $Y$ cabe, todo par $X_i\cup X_j$ cabe):} Se obtiene inmediatamente \textbf{C1}, luego $\mathrm{OPT}(Y)=5$ y, al ser $K=7$, $\mathrm{OPT}(X)=2$ (\textbf{C2}). La existencia del óptimo conjunto en $5$ barras da \textbf{C3}, y la imposibilidad de un plan en $6$ barras con $\le 2$ mixtas implica \textbf{C4}.
+\end{proof}
+
+\section{Familia paramétrica y verificación computacional exacta}
+
+\begin{corollary}[Condiciones exactas de la familia paramétrica]\label{cor:param}
+Para $X=(a,a,b,b,b,b)$ y $Y=(L-2a,L-b,L-b,L-b,L-b)$ con $0<a<b$, $2a<L$ y $b<L$, la instancia tiene frontera eficiente sin soporte si y solo si
+\[
+3b > L, \qquad a+2b \le L, \qquad 2a+2b > L.
+\]
+En particular, la hipótesis $a>L/4$ usada en formulaciones preliminares es estrictamente más fuerte de lo necesario (por ejemplo, $L=24,a=6,b=9$ y $L=100,a=17,b=35$ satisfacen $a\le L/4$ y tienen $(6,3)$ sin soporte).
+\end{corollary}
+\begin{proof}
+Las holguras son $\{2a,b,b,b,b\}$, por lo que \textbf{C3} se cumple siempre y $(r_1,r_2)=(\max(2a,b),b)$. Si $3b>L$ y $a+2b\le L$, entonces $b<L/2$ y $2a+b<a+2b\le L$, luego \textbf{C1} se cumple. Para \textbf{C2}, la necesidad es directa por capacidad total: $2a+4b\le 2L \iff a+2b\le L$; la suficiencia es inmediata mediante la partición simétrica $(a,b,b)+(a,b,b)$ (nótese que bajo $3b>L$ pueden existir otras particiones en dos barras si $2a+2b\le L$, como $(15,15,35,35)+(35,35)$ para $L=100,a=15,b=35$, pero estas violan \textbf{C4}). Para \textbf{C4}, empaquetar $X$ en $(L,\max(2a,b),b)$ permite retirar a lo sumo $(a,a)$ y $b$ (dejando $(b,b,b)$ para $L$, imposible $\iff 3b>L$) o bien $(b)$ y $(b)$ (dejando $(a,a,b,b)$ para $L$, imposible $\iff 2a+2b>L$); como $a<b$, ningún otro subconjunto de $X$ de mayor peso cabe en $(\max(2a,b),b)$ (tanto si $2a\ge b$ como si $2a<b$). Recíprocamente, violar $3b>L$ o $2a+2b>L$ viola \textbf{C4}, y violar $a+2b\le L$ bajo $3b>L$ viola \textbf{C2}.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_frontier_and_region.pdf}
+\caption{Izquierda: frontera bicriterio exacta de la instancia canónica $L=11$, con $(6,3)$ estrictamente por encima de la envolvente convexa ($\lambda=2/5$). Derecha: región exacta del plano $(a/L,b/L)$ caracterizada por el Corolario~\ref{cor:param}.}
+\label{fig:frontier}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Verificación por MILP (HiGHS, \texttt{mip\_rel\_gap=0.0}, confirmada con aritmética entera exacta independiente) para $L=11$, $X=(3,3,4,4,4,4)$, $Y=(5,7,7,7,7)$ (14 patrones factibles, $K=7$, $Q=2$).}
+\label{tab:canon}
+\begin{tabularx}{\linewidth}{cccXl}
+\toprule
+$q$ & Barras $b$ & $f(q)$ & Plan óptimo certificado & Intervalo $\lambda\ge 0$ \\
+\midrule
+$0$ & $7$ & $0$ & $4\times[7]_Y,\; 1\times[5]_Y,\; 2\times[3,4,4]_X$ & $[2/5,\ \infty)$ (soportado) \\
+$1$ & $6$ & $3$ & $1\times[7]_Y,\; 1\times[5]_Y,\; 1\times[3,4,4]_X,\; 2\times[4,7],\; 1\times[3,7]$ & $\emptyset$ (\textbf{sin soporte}) \\
+$2$ & $5$ & $5$ & $4\times[4,7],\; 1\times[3,3,5]$ & $[0,\ 2/5]$ (soportado) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Auditoría computacional independiente (script \texttt{verify\_11piece\_theorem.py}): 10 casos de la familia paramétrica y 2.700 instancias adversariales de 11 piezas.}
+\label{tab:audit}
+\begin{tabularx}{\linewidth}{Xccccl}
+\toprule
+Prueba / Caso & $L$ & $(a,b)$ o semilla & Cond.\ / C1--C4 & MILP & Frontera / Resultado \\
+\midrule
+Canónico & $11$ & $(3,4)$ & \checkmark & \checkmark & $(7,0),(6,3)^*,(5,5)$ \\
+Frontera $a=L/4$ & $24$ & $(6,9)$ & \checkmark & \checkmark & $(7,0),(6,3)^*,(5,5)$ \\
+Interior $2a<b$ & $100$ & $(17,35)$ & \checkmark & \checkmark & $(7,0),(6,3)^*,(5,5)$ \\
+Frontera $a+2b=L$ & $100$ & $(22,39)$ & \checkmark & \checkmark & $(7,0),(6,3)^*,(5,5)$ \\
+Falla $2a+2b=L$ & $100$ & $(15,35)$ & $\times$ & $\times$ & $(7,0),(6,2),(5,5)$ \\
+Falla $3b=L$ & $15$ & $(4,5)$ & $\times$ & $\times$ & $(7,0),(6,2),(5,5)$ \\
+Falla $a=b$ & $13$ & $(4,4)$ & $\times$ & $\times$ & $(7,0),(6,2),(5,5)$ \\
+Estrés adversarial ($n=1500$) & $[10,40]$ & \texttt{seed=2026} & $0$ discrep. & exacto & $0$ sin soporte \\
+Estrés dirigido ($n=1200$) & $100$ & \texttt{seed=12345} & $0$ discrep. & exacto & $53$ no param.\ sin soporte \\
+Búsqueda $\le 10$ piezas ($n=400$) & $[10,30]$ & \texttt{seed=42} & — & exacto & $0$ sin soporte ($3$ con $Q\ge 2$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Relación exacta con BPPMCF, antecedentes y evaluación de novedad}
+
+\textbf{Equivalencia y matices con BPPMCF para dos colores.} En el \textit{Bin Packing Problem with Minimum Color Fragmentation} (BPPMCF), cada barra pura aporta $1$ a la fragmentación y cada barra mixta aporta $2$, luego $F(b)=b+m$. Minimizar $b+\mu F = (1+\mu)b + \mu m$ con $\mu\ge 0$ equivale exactamente a minimizar $b+\lambda m$ con $\lambda = \frac{\mu}{1+\mu}\in[0,1)$ (y $\lambda\ge 1$ corresponde a $\mu<0$ o ponderación fuera del cono $\mu\ge 0$, aunque toda no convexidad con $\Delta_q\ge 2$ ocurre con pendientes $\lambda\le 1/2$, que sí caen dentro de $\mu\in[0,1]$). Por el Lema~\ref{lem:inc}, $F(K-q)-F(K-q+1)=\Delta_q-1\ge 0$ (y $\ge 1$ para $q\ge 2$). En consecuencia, en el problema con \emph{a lo sumo $B$ barras disponibles}, siempre \emph{existe} un óptimo que utiliza exactamente $b=B$ barras para $\mathrm{OPT}(X\cup Y)\le B\le K$; sin embargo, si $\Delta_1=1$, $F(K)=K$ empata con $F(K-1)=(K-1)+1=K$, por lo que no debe afirmarse unicidad de $b=B$ cuando $B=K$.
+
+\textbf{Antecedentes bibliográficos y estado de novedad.}
+\begin{itemize}
+  \item \textbf{Fenómeno general:} La existencia de puntos Pareto eficientes sin soporte en optimización combinatoria entera es un resultado clásico bien conocido \cite{ehrgott2005,ruzika2009}.
+  \item \textbf{Formulación BPPMCF:} Introducida con número fijo de barras disponibles $B$ por Mehrani, Cardonha y Bergman (2022) \cite{mehrani2022}.
+  \item \textbf{Barkel, Delorme, Malaguti y Monaci (EJOR 2025) \cite{barkel2025}:} En el preprint de Optimization Online (2024, 20 pp.) se establecen el Teorema~1 (p.~6, razón de peor caso de $L^*$ arbitrariamente cercana a $0$) y la Proposición~1 (p.~7, optimalidad de BPP-LB si $B^*\le B$). En la versión publicada en EJOR (DOI \texttt{10.1016/j.ejor.2024.08.007}) se incluye además el Teorema~3, que demuestra que $z(B)/z(B+1)$ puede ser arbitrariamente grande (antecedente directo de no linealidad fuerte respecto al presupuesto de barras $B$, aunque distinto de la minimalidad en $11$ piezas y caracterización bicriterio de 2 colores).
+  \item \textbf{Barkel et al.\ (INFORMS JOC 2026) \cite{barkel2026}:} Desarrolla formulaciones de flujo pseudo-polinomiales y estudia empíricamente la variación de la fragmentación con $B$; la comprobación del PDF completo queda pendiente por restricción de acceso. Véase también la formulación reciente de empaquetado con costes de preparación por clase en \cite{bpps2025}.
+\end{itemize}
+
+\textbf{Conclusión y cierre de línea.} Los Teoremas~\ref{thm:11} y \ref{thm:char} y el Corolario~\ref{cor:param} están demostrados para longitudes reales y confirmados sin discrepancias en 2.700 instancias de 11 piezas. Su interés es estrictamente teórico-combinatorio; como se documentó en la auditoría económica previa, la explotación comercial en corte lineal ha quedado descartada y esta línea de investigación se da por cerrada.
+
+\begin{thebibliography}{9}
+\bibitem{ehrgott2005} M.~Ehrgott, \textit{Multicriteria Optimization}, 2nd ed., Springer, 2005, p.~71.
+\bibitem{ruzika2009} S.~Ruzika and H.~W.~Hamacher, ``Approximation methods for multiobjective combinatorial optimization problems,'' \textit{European Journal of Operational Research}, vol.~199, no.~2, pp.~357--367, 2009.
+\bibitem{mehrani2022} S.~Mehrani, C.~Cardonha, and D.~Bergman, ``Models and algorithms for the bin-packing problem with minimum color fragmentation,'' \textit{INFORMS Journal on Computing}, vol.~34, no.~2, pp.~1070--1085, 2022.
+\bibitem{barkel2025} M.~Barkel, M.~Delorme, E.~Malaguti, and M.~Monaci, ``Bounds and heuristic algorithms for the bin packing problem with minimum color fragmentation,'' \textit{European Journal of Operational Research}, vol.~320, no.~1, pp.~57--68, 2025. DOI: \href{https://doi.org/10.1016/j.ejor.2024.08.007}{10.1016/j.ejor.2024.08.007}. Preprint: \href{https://optimization-online.org/2024/02/bounds-and-heuristic-algorithms-for-the-bin-packing-problem-with-minimum-color-fragmentation/}{Optimization Online (2024)}.
+\bibitem{barkel2026} M.~Barkel, M.~Delorme, E.~Malaguti, and M.~Monaci, ``Pseudo-polynomial formulations for the bin packing problem with minimum color fragmentation,'' \textit{INFORMS Journal on Computing}, vol.~38, no.~3, pp.~1016--1031, 2026. DOI: \href{https://doi.org/10.1287/ijoc.2024.0972}{10.1287/ijoc.2024.0972}. Código: \url{https://github.com/INFORMSJoC/2024.0972}.
+\bibitem{bpps2025} ``The Bin Packing Problem with Setups: Formulations, Structural Properties and Computational Insights,'' arXiv:2509.10075v2, 2025/2026. \url{https://arxiv.org/html/2509.10075v2}.
+\end{thebibliography}
+
+\end{document}

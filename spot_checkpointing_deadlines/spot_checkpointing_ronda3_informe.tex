@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\geometry{margin=2.2cm}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}[theorem]{Proposici\'on}
+\newtheorem{corollary}[theorem]{Corolario}
+\newtheorem{remark}{Observaci\'on}
+
+\title{\textbf{Checkpointing Adaptativo bajo Plazos Estrictos en Instancias Spot Heterog\'eneas: An\'alisis Matem\'atico, Auditor\'ia Emp\'irica en Trazas Reales y Decisi\'on Econ\'omica}}
+\author{Angel Moreno Gutierrez\\
+\small ORCID: \href{https://orcid.org/0009-0007-3643-4328}{0009-0007-3643-4328}\\
+\small \textit{Nota de transparencia: investigaci\'on asistida por herramientas de IA (auditor\'ia dual).}\\
+\small \textit{Documento de trabajo independiente; sin revisi\'on por pares ni reivindicaci\'on de prioridad bibliogr\'afica definitiva.}}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\renewcommand{\abstractname}{Resumen}\renewcommand{\refname}{Referencias}\begin{abstract}
+Estudiamos la planificaci\'on de puntos de control (\emph{checkpoints}) s\'incronos en instancias computacionales interrumpibles (\emph{Spot}) con migraci\'on a instancias fiables (\emph{On-Demand}) bajo un plazo m\'aximo estricto $D$. En el modelo homog\'eneo ($v=1$), confirmamos rigurosamente que la pol\'itica aritm\'etica decreciente $h_i = S - ic$ maximiza la capacidad de trabajo Spot garantizado $A(n) = nS - c\,n(n+1)/2$, superando a la mejor pol\'itica peri\'odica con \'ultimo tramo recortable $P(n) = nS - c(n^2-n+1)$ por $c(n-1)(n-2)/2$ y logrando una raz\'on asint\'otica $A_{\max}/P_{\max} \to 2$ cuando $S/c \to \infty$. Generalizamos el resultado a velocidades heterog\'eneas ($v > 0$, tiempo On-Demand por unidad de trabajo Spot), obteniendo la recurrencia exacta $X_i = v X_{i-1} + S - ic$, su soluci\'on cerrada y una \textbf{transici\'on de fase exacta} para $v > 1$ en $S_{\mathrm{crit}} = \frac{v}{v-1}c$: por debajo de $S_{\mathrm{crit}}$ la capacidad Spot es finita y los tramos decrecen; en $S_{\mathrm{crit}}$ son constantes ($h_i = \frac{c}{v-1}$); por encima crecen exponencialmente. Extendemos el modelo a recuperaci\'on incierta, eliminaci\'on del checkpoint final, costes de almacenamiento/transferencia y m\'ultiples interrupciones mediante rec\'alculo \emph{online} de holgura. Sin embargo, al evaluar 7 pol\'iticas en trazas reales de interrupci\'on y disponibilidad de GPUs V100 en AWS (\texttt{skypilot-org/spot-traces}) con particiones cronol\'ogicas 50/50 sin solapamiento, el ahorro neto incremental sobre \emph{SkySpot Uniform Progress} (c\'odigo abierto gratuito, NSDI 2024) resulta de solo $0{,}7\%$--$3{,}2\%$ en escenarios est\'andar (alcanzando $7{,}0\%$--$10{,}0\%$ solo en un rinc\'on estrecho con checkpoints s\'incronos muy pesados de $15\,$min). Concluimos un \textbf{NO-GO comercial} para un producto independiente de Spot GPU, cerramos la l\'inea y presentamos una primera prueba cuantitativa de refutaci\'on sobre almacenamiento S3 multi-clase.
+\end{abstract}
+
+\section{Modelo Homog\'eneo ($v=1$) y Auditor\'ia Matem\'atica}
+
+Consid\'erese un trabajo de duraci\'on \'util $W > 0$, plazo m\'aximo estricto $D > W$, duraci\'on de cada checkpoint s\'incrono $c > 0$ y tiempo de recuperaci\'on y aprovisionamiento tras una interrupci\'on $r \ge 0$. Definimos la holgura neta $S = D - W - r$. En el modelo base (un solo tramo Spot hasta la primera interrupci\'on o fin del plan, seguido de migraci\'on permanente a On-Demand), cada intervalo $i \in \{1,\dots,n\}$ consta de $h_i > 0$ unidades de trabajo \'util seguidas de un checkpoint obligatorio de duraci\'on $c$. Una interrupci\'on puede ocurrir en cualquier instante, incluso justo antes de completar el $i$-\'esimo checkpoint, perdi\'endose todo el trabajo desde el $(i-1)$-\'esimo checkpoint completado.
+
+\begin{theorem}[Capacidad m\'axima en el modelo homog\'eneo]
+Sean $h_1,\dots,h_n > 0$ con $\sum_{j=1}^n h_j \le W$ y $S = D - W - r > c$.
+\begin{enumerate}
+  \item La condici\'on necesaria y suficiente para garantizar el cumplimiento del plazo $D$ ante cualquier instante de interrupci\'on durante el intervalo $i$ (incluyendo su checkpoint) es:
+  \begin{equation}
+    h_i \le S - i c, \qquad \forall i \in \{1,\dots,n\}.
+  \end{equation}
+  Adem\'as, si $h_n > 0$, la finalizaci\'on sin interrupci\'on (ya sea completando $W$ en Spot o migrando voluntariamente a On-Demand al acabar los $n$ intervalos) cumple autom\'aticamente el plazo $D$.
+  \item La capacidad m\'axima de trabajo Spot guardado en $n$ intervalos positivos ($1 \le n \le \lceil S/c \rceil - 1$) es:
+  \begin{equation}
+    A(n) = \sum_{i=1}^n (S - i c) = n S - \frac{c\,n(n+1)}{2}.
+  \end{equation}
+  \item Para una pol\'itica peri\'odica con periodo constante $H$ en los primeros $n-1$ intervalos y \'ultimo intervalo recortable $h_n \le H$, la capacidad m\'axima garantizada es:
+  \begin{equation}
+    P(n) = (n-1)\bigl(S - (n-1)c\bigr) + (S - n c) = n S - c(n^2 - n + 1).
+  \end{equation}
+  \item La diferencia de capacidad es exactamente:
+  \begin{equation}
+    A(n) - P(n) = \frac{c(n-1)(n-2)}{2} \ge 0,
+  \end{equation}
+  siendo estrictamente positiva para todo $n \ge 3$ y nula para $n \in \{1,2\}$.
+  \item Optimizando sobre $n \in \mathbb{N}$, el cociente entre capacidades m\'aximas cumple:
+  \begin{equation}
+    \lim_{S/c \to \infty} \frac{A_{\max}(S,c)}{P_{\max}(S,c)} = 2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Si una interrupci\'on ocurre en el peor instante del intervalo $i$ (justo antes de completar el $i$-\'esimo checkpoint), el tiempo transcurrido es $\sum_{j=1}^i (h_j + c)$, el trabajo guardado es $X_{i-1} = \sum_{j=1}^{i-1} h_j$ y el trabajo restante en On-Demand es $W - X_{i-1}$. Por tanto, el tiempo total de finalizaci\'on en el peor caso es:
+\[
+T_{\mathrm{fail}}(i) = \sum_{j=1}^i (h_j + c) + r + \Bigl(W - \sum_{j=1}^{i-1} h_j\Bigr) = h_i + i c + r + W.
+\]
+Imponer $T_{\mathrm{fail}}(i) \le D$ equivale exactamente a $h_i \le D - W - r - i c = S - i c$. Sin interrupci\'on y con migraci\'on voluntaria tras $n$ intervalos, el tiempo es $X_n + n c + r + (W - X_n) = W + n c + r \le D \iff n c \le S$, satisfecho porque $h_n > 0 \implies S - nc > 0$.
+(2) Sumando $h_i = S - ic$ de $i=1$ a $n$ se obtiene $A(n) = nS - c\,n(n+1)/2$.
+(3) Para $h_1=\dots=h_{n-1}=H$ y $h_n \le H$, la restricci\'on m\'as exigente sobre $H$ es $i=n-1$: $H \le S-(n-1)c$. Para $i=n$, $h_n \le \min(H, S-nc) = S-nc$. Sumando $(n-1)H + h_n$ resulta $P(n) = nS - c(n^2-n+1)$.
+(4) $A(n)-P(n) = c\bigl[(n^2-n+1) - \frac{n^2+n}{2}\bigr] = \frac{c(n^2-3n+2)}{2} = \frac{c(n-1)(n-2)}{2}$.
+(5) Sea $m = S/c$. $A(n)$ alcanza su m\'aximo en $n_A^* = \lceil S/c \rceil - 1$ (exacto para todo $S/c > 1$, entero o no entero, pues $h_n = S - nc > 0 \iff n < S/c$), dando $A_{\max} = \frac{c}{2}m^2 + O(cm)$. Por su parte, $P(n)$ es c\'oncava en $n$ con m\'aximo real en $n_P^* = (m+1)/2$, dando $P_{\max} = \frac{c}{4}m^2 + O(cm)$. Al dividir ambos t\'erminos, $A_{\max}/P_{\max} \to (1/2)/(1/4) = 2$.
+\end{proof}
+
+\paragraph{Verificaci\'on exacta del ejemplo num\'erico.}
+Para $W=20$, $D=30$, $c=2$, $r=0$ ($S=10$), $p_{\mathrm{OD}}=1{,}00\,$/h y $p_{\mathrm{Sp}}=0{,}30\,$/h:
+la pol\'itica decreciente $h=(8,6,4,2)$ cumple $\sum h_i = 20 = W$, $T_{\mathrm{fail}}(i) = 30{,}00$ para todo $i=1,\dots,4$, y coste sin interrupci\'on $(20 + 4\cdot 2)\times 0{,}30 = \mathbf{8{,}40}$.
+La mejor pol\'itica peri\'odica con \'ultimo tramo recortable se alcanza en $n=3$ con $h=(6,6,4)$, $P(3)=16$ (restan $4\,$h en On-Demand), coste sin interrupci\'on $(16+6)\times 0{,}30 + 4\times 1{,}00 = \mathbf{10{,}60}$ (para $n=1$: $15{,}00$; $n=2$: $11{,}40$; $n=4$: $12{,}60$). Todos los c\'alculos han sido verificados en aritm\'etica racional exacta (\texttt{fractions.Fraction}).
+
+\section{Generalizaci\'on a Velocidades Heterog\'eneas ($v \ne 1$) y Extensiones}
+
+Sea $v > 0$ el tiempo On-Demand necesario para ejecutar una unidad de trabajo \'util Spot ($v > 1$: Spot es m\'as r\'apido que On-Demand; $v < 1$: On-Demand es m\'as r\'apido que Spot). Definimos la holgura neta respecto a una ejecuci\'on puramente On-Demand:
+\[
+S = D - r - v W.
+\]
+Sea $X_i = \sum_{j=1}^i h_j$ el trabajo \'util guardado tras el $i$-\'esimo checkpoint ($X_0 = 0$).
+
+\begin{theorem}[Recurrencia heterog\'enea y transici\'on de fase]
+En el modelo heterog\'eneo con $v > 0$:
+\begin{enumerate}
+  \item La condici\'on necesaria y suficiente de seguridad ante interrupci\'on en el intervalo $i$ es:
+  \begin{equation}
+    X_i \le v X_{i-1} + S - i c \quad \Longleftrightarrow \quad h_i \le (v-1) X_{i-1} + S - i c.
+  \end{equation}
+  Esta condici\'on garantiza autom\'aticamente la factibilidad sin interrupci\'on para todo $v > 0$, puesto que $T_{\mathrm{vol}}(n) = X_n + nc + r + v(W - X_n) \le X_n + nc + r + v(W - X_{n-1}) = T_{\mathrm{fail}}(n) \le D$.
+  \item Bajo igualdad ($X_0=0$, $X_i = v X_{i-1} + S - ic$) y $v \ne 1$, la soluci\'on cerrada es:
+  \begin{equation}
+    h_i = \frac{c}{v-1} + \left(S - \frac{v c}{v-1}\right) v^{i-1}, \qquad
+    X_i = \frac{c\,i}{v-1} + \left(S - \frac{v c}{v-1}\right) \frac{v^i - 1}{v-1}.
+  \end{equation}
+  \item \textbf{Transici\'on de fase ($v > 1$):} Definase el umbral cr\'itico $S_{\mathrm{crit}} = \frac{v}{v-1}c$.
+  \begin{itemize}
+    \item Si $S < S_{\mathrm{crit}}$ (r\'egimen subcr\'itico): $h_i$ decrece estrictamente y se anula en tiempo finito; la capacidad Spot garantizada es acotada.
+    \item Si $S = S_{\mathrm{crit}}$ (r\'egimen cr\'itico): $h_i = \frac{c}{v-1}$ es constante para todo $i \ge 1$; la capacidad crece linealmente sin l\'imite.
+    \item Si $S > S_{\mathrm{crit}}$ (r\'egimen supercr\'itico): $h_i$ crece exponencialmente como $O(v^i)$, pues cada intervalo Spot completado genera m\'as holgura temporal $(v-1)h_i$ que el coste $c$ del siguiente checkpoint.
+  \end{itemize}
+  Para $v < 1$, los intervalos decrecen geom\'etricamente ($h_{i+1} = v h_i - c$) y la capacidad Spot es siempre acotada.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{corollary}[Separaci\'on exponencial en n\'umero de checkpoints y separaci\'on lineal en coste ($v > 1$)]
+Sean $v > 1$, $c > 0$ y una holgura inicial fija $S > S_{\mathrm{crit}} = \frac{vc}{v-1}$. Al hacer crecer $W \to \infty$ ajustando $D = r + vW + S$:
+\begin{enumerate}
+  \item Toda pol\'itica peri\'odica con periodo constante $H$ y \'ultimo tramo recortable $h_n \le H$ satisface $H \le S - c$ (restricci\'on activa en $i=1$). Para $H = S - c$, el lado derecho de la seguridad $(v-1)(i-1)H + S - ic = (S-c) + (i-1)[(v-1)S - vc]$ es estrictamente creciente en $i$, luego $H = S - c$ es seguro para todo $i \ge 1$. En consecuencia, la estrategia peri\'odica \'optima requiere exactamente
+  \[
+    n_{\mathrm{per}}(W) = \left\lceil \frac{W}{S - c} \right\rceil = \Theta(W)
+  \]
+  checkpoints para completar todo $W$ en Spot.
+  \item La estrategia adaptativa \'optima ($X_i = \frac{ci}{v-1} + (S - S_{\mathrm{crit}})\frac{v^i - 1}{v-1} = \Theta(v^i)$) requiere \'unicamente
+  \[
+    n_{\mathrm{adapt}}(W) = \log_v\!\left(\frac{(v-1)W}{S - S_{\mathrm{crit}}}\right) + O(1) = \Theta(\log W)
+  \]
+  checkpoints.
+  \item \textbf{Distinci\'on entre n\'umero de checkpoints y coste econ\'omico sin fallo:} Aunque el n\'umero de checkpoints se separa exponencialmente ($\Theta(W)$ frente a $\Theta(\log W)$), el coste total sin fallo es $C_{\mathrm{per}}(W) = \bigl(W + c\lceil W/(S-c)\rceil\bigr)p_{\mathrm{Sp}}$ frente a $C_{\mathrm{adapt}}(W) = \bigl(W + O(\log W)\bigr)p_{\mathrm{Sp}}$. Por tanto, la raz\'on de costes totales \emph{no} diverge, sino que converge a la constante finita
+  \[
+    \lim_{W \to \infty} \frac{C_{\mathrm{per}}(W)}{C_{\mathrm{adapt}}(W)} = \frac{S}{S - c} = 1 + \frac{c}{S - c},
+  \]
+  con un ahorro absoluto lineal $\Delta C(W) \sim \frac{c}{S-c} W p_{\mathrm{Sp}}$. En presencia de interrupciones estoc\'asticas reales (MTTF finito), los tramos exponenciales $O(v^i)$ quedan truncados por $\tau_{\mathrm{YD}}$ para acotar el trabajo perdido, colapsando la ganancia asint\'otica al r\'egimen lineal evaluado emp\'iricamente en la Secci\'on 4.
+\end{enumerate}
+\end{corollary}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\textwidth]{results/fig1_theory_capacity_phase.png}
+\caption{(a) Raz\'on de capacidad m\'axima $A_{\max}/P_{\max} \to 2$ en el modelo homog\'eneo ($v=1$). (b) Transici\'on de fase en $S_{\mathrm{crit}} = \frac{v}{v-1}c$ para $v=1{,}5, c=2$.}
+\label{fig:theory}
+\end{figure}
+
+\paragraph{Extensiones anal\'iticas verificadas.}
+\begin{itemize}
+  \item \textbf{Umbral de rentabilidad marginal (con almacenamiento/transferencia $s_{\mathrm{put}}$):} Ejecutar el intervalo $i$ en Spot reduce el coste esperado sin fallo si y solo si $(h_i + c)p_{\mathrm{Sp}} + s_{\mathrm{put}} < v h_i p_{\mathrm{OD}}$, es decir, $v p_{\mathrm{OD}} > p_{\mathrm{Sp}}$ y $h_i > \frac{c\,p_{\mathrm{Sp}} + s_{\mathrm{put}}}{v p_{\mathrm{OD}} - p_{\mathrm{Sp}}}$.
+  \item \textbf{Sin checkpoint final obligatorio:} Si el \'ultimo intervalo completa $W$ ($X_n = W$) escribiendo el resultado final sin checkpoint intermedio adicional, su restricci\'on se relaja a $h_n \le (v-1)X_{n-1} + S - (n-1)c$, ganando $+c$ de capacidad y ahorrando $c\,p_{\mathrm{Sp}}$. En el ejemplo de referencia ($W=20, D=30, c=2$), el plan $h=(8,6,6)$ cumple $T_{\mathrm{fail}}(i)=30$ para $i=1,2,3$ y reduce el coste sin fallo de $8{,}40$ a $\mathbf{7{,}20}$.
+  \item \textbf{Duraciones variables $c_i$:} La recurrencia exacta se generaliza de forma directa a $X_i \le v X_{i-1} + S - \sum_{j=1}^i c_j$.
+  \item \textbf{Recuperaci\'on incierta $r \in [r_{\min}, r_{\max}]$:} Bajo garant\'ia determinista estricta debe usarse $S = D - r_{\max} - vW$; bajo restricci\'on probabil\'istica $\mathbb{P}(T \le D) \ge 1-\varepsilon$, se sustituye $r_{\max}$ por el cuantil $F_r^{-1}(1-\varepsilon)$.
+  \item \textbf{M\'ultiples interrupciones ($k \ge 2$) y regla \emph{online}:} En lugar de fijar $k$ de antemano, recalcular la holgura restante $S_{\mathrm{rem}}(t,X) = D - t - r - v(W-X)$ antes de cada intervalo y fijar $h_{\mathrm{next}} \le S_{\mathrm{rem}}(t,X) - c$ garantiza $0\%$ de violaciones de plazo ante un n\'umero arbitrario de interrupciones.
+  \item \textbf{Divergencia coste esperado (Young/Daly) vs.\ plazo estricto:} Bajo fallos con tasa $\lambda = 1/\mathrm{MTTF}$, Young/Daly elige $\tau_{\mathrm{YD}} = \sqrt{2c/\lambda}$. Si $\tau_{\mathrm{YD}} > S_{\mathrm{rem}}-c$, Young/Daly viola el plazo; si $\tau_{\mathrm{YD}} < S_{\mathrm{rem}}-c$, el plan aritm\'etico decreciente pierde demasiado trabajo por fallo. La s\'intesis pr\'actica es la \textbf{regla decreciente acotada}: $h_{\mathrm{next}} = \min(\tau_{\mathrm{YD}}, \; S_{\mathrm{rem}} - c)$.
+\end{itemize}
+
+\section{Auditor\'ia Bibliogr\'afica y Posicionamiento}
+
+Revisamos la literatura de checkpointing y sistemas Spot GPU:
+\begin{itemize}
+  \item \textbf{Conocido:} Young (1974) y Daly (2006) derivan el intervalo peri\'odico \'optimo $\tau \approx \sqrt{2c\,\mathrm{MTTF}}$ sin plazo estricto. Toueg y Babaoglu (1984) y la literatura de sistemas en tiempo real estudian checkpointing no equidistante bajo plazos estrictos en un solo procesador. Wu et al.\ (\emph{Can't Be Late}, NSDI 2024) introducen \emph{Uniform Progress} (implementado en SkyPilot/SkySpot, c\'odigo abierto Apache 2.0), modelando un retardo fijo de cambio $d$ sin optimizar el tama\~no din\'amico de los intervalos de checkpoint s\'incrono. En entrenamiento distribuido en Spot destacan Bamboo (NSDI 2023), Varuna (EuroSys 2022), Oobleck (SOSP 2023), Parcae (NSDI 2024), CheckFreq (FAST 2021, checkpointing as\'incrono) y SpotServe/SkyServe.
+  \item \textbf{Potencialmente novedoso como formulaci\'on unificada (sin reivindicar prioridad definitiva):} La caracterizaci\'on exacta en forma cerrada de la capacidad Spot heterog\'enea $X_i = v X_{i-1} + S - ic$, la transici\'on de fase en $S_{\mathrm{crit}} = \frac{v}{v-1}c$ para $v>1$ y su acoplamiento directo con \emph{Uniform Progress} en modo multi-fallo.
+\end{itemize}
+
+\section{Evaluaci\'on Emp\'irica en Trazas Reales de AWS}
+
+Evaluamos 7 pol\'iticas sobre las trazas p\'ublicas reales de \texttt{skypilot-org/spot-traces}, manteniendo estrictamente separadas las \textbf{trazas de preempci\'on} (\texttt{preemption/1-node/aws-04-22-2023}, 4 zonas V100 \texttt{p3.2xlarge}, \texttt{gap=32s}; y \texttt{preemption/4-node/aws-08-03-2023}, 3 zonas 4$\times$V100, \texttt{gap=300s}) de las \textbf{trazas de disponibilidad} (\texttt{availability/1-node/aws-02-15-2023}, 9 zonas V100, \texttt{gap=195s}). Aplicamos una partici\'on cronol\'ogica estricta 50\% entrenamiento (solo calibraci\'on de $\tau$ y $\widehat{\mathrm{MTTF}}$) / 50\% test con \textbf{trabajos independientes no solapados} de duraci\'on $D$. Se contabilizan c\'omputo perdido, tiempo de checkpoint $c$, recuperaci\'on $r=0{,}10\,$h y sobrecoste S3 (\$0{,}005/checkpoint).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Ahorro neto porcentual frente a On-Demand puro en test (trabajos no solapados, R\'egimen B multi-reintento). Todas las pol\'iticas con red de seguridad registraron \textbf{0{,}0\% de incumplimientos de plazo}.}
+\label{tab:results}
+\begin{tabular}{llrrrrrr}
+\toprule
+Escenario & Traza ($N_{\mathrm{test}}$) & Per.Retry & YD Retry & SkySpot UP & Dec.1F & Adapt.Hyb & Oracle \\
+\midrule
+S1: $W=10,D=12{,}5,c=0{,}25$ & Preempt 1n (28) & 5,5\% & 7,5\% & 7,6\% & 8,9\% & \textbf{14,6\%} & 43,3\% \\
+S1: $W=10,D=12{,}5,c=0{,}25$ & Preempt 4n (46) & 12,5\% & 11,2\% & 13,8\% & 18,8\% & \textbf{21,5\%} & 44,2\% \\
+S1: $W=10,D=12{,}5,c=0{,}25$ & Avail 1n (387) & 15,0\% & 15,7\% & 16,6\% & 25,1\% & \textbf{26,6\%} & 50,8\% \\
+\midrule
+S2: $W=12,D=15,c=0{,}15$ & Preempt 1n (20) & 10,1\% & 9,9\% & 14,9\% & 6,1\% & \textbf{16,8\%} & 42,8\% \\
+S2: $W=12,D=15,c=0{,}15$ & Preempt 4n (38) & 20,1\% & 18,5\% & 24,1\% & 16,6\% & \textbf{25,9\%} & 45,7\% \\
+S2: $W=12,D=15,c=0{,}15$ & Avail 1n (324) & 27,6\% & 27,6\% & 31,7\% & 25,0\% & \textbf{34,9\%} & 52,8\% \\
+\midrule
+S4: Ratio precio $0{,}50$ & Preempt 1n (20) & 5,3\% & 5,0\% & 7,6\% & 2,1\% & \textbf{8,3\%} & 29,4\% \\
+S4: Ratio precio $0{,}50$ & Avail 1n (324) & 16,9\% & 16,9\% & 19,3\% & 16,1\% & \textbf{20,9\%} & 37,0\% \\
+\midrule
+S5: Heterog\'eneo $v=1{,}5$ & Preempt 1n (16) & 10,4\% & 8,6\% & 18,1\% & $-0{,}2\%$ & \textbf{20,2\%} & 49,2\% \\
+S5: Heterog\'eneo $v=1{,}5$ & Avail 1n (270) & 31,7\% & 30,6\% & 36,9\% & 26,6\% & \textbf{38,2\%} & 56,5\% \\
+\midrule
+S6: Largo $W=24,D=30$ & Preempt 1n (8) & 3,1\% & 4,6\% & 9,2\% & 0,7\% & \textbf{10,3\%} & 36,7\% \\
+S6: Largo $W=24,D=30$ & Preempt 4n (19) & 18,4\% & 17,2\% & \textbf{24,2\%} & 11,6\% & 22,4\% & 45,2\% \\
+S6: Largo $W=24,D=30$ & Avail 1n (162) & 24,8\% & 24,5\% & 29,3\% & 18,4\% & \textbf{31,5\%} & 52,0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{results/fig2_real_traces_benchmark.png}
+\caption{Ahorro neto frente a On-Demand puro en trazas reales de preempci\'on (izquierda) y disponibilidad (derecha), en el r\'egimen multi-reintento (R\'egimen B).}
+\label{fig:bench}
+\end{figure}
+
+\section{Decisi\'on Econ\'omica (NO-GO) y Prueba Alternativa en S3}
+
+\paragraph{Evaluaci\'on econ\'omica de Spot GPU.}
+Aunque el resultado matem\'atico es exacto y elegante, la evidencia emp\'irica dicta un \textbf{NO-GO comercial}:
+\begin{enumerate}
+  \item \textbf{Margen incremental insuficiente sobre competidor gratuito:} En escenarios realistas (S2, S4, S5, S6), la mejora neta de \emph{Adaptive Hybrid UP} sobre \emph{SkySpot UP} (Apache 2.0) es de solo \textbf{0,7\%--3,2\%} del gasto On-Demand (e incluso $-1{,}8\%$ en S6 Preempt 4n). Solo supera el 7\% en S1, un rinc\'on extremo con checkpoints s\'incronos de $15\,$min y holgura muy estrecha.
+  \item \textbf{Erosi\'on tecnol\'ogica:} En 2026, PyTorch DCP y CheckFreq ejecutan checkpoints as\'incronos en segundos, reduciendo $c \to 0$ y eliminando el propio mecanismo que genera la ventaja de $A(n)$ sobre $P(n)$.
+  \item \textbf{Gasto mensual necesario:} Con un ahorro incremental realista del $2{,}0\%$ sobre SkySpot, generar ahorros de $100\,$EUR, $500\,$EUR\ o $1.000\,$EUR/mes exige un gasto mensual en GPU de \textbf{5.000\,EUR}, \textbf{25.000\,EUR}\ y \textbf{50.000\,EUR/mes}, respectivamente. Nadie comprar\'a un producto independiente por una regla de 15 l\'ineas de c\'odigo integrable en SkyPilot.
+\end{enumerate}
+
+\paragraph{Primera prueba cuantitativa de refutaci\'on (alternativa: tiering multi-clase en AWS S3).}
+Con precios oficiales verificados de AWS S3 \texttt{us-east-1} (diciembre de 2026: Standard \$0{,}023/GB-mes, Standard-IA \$0{,}0125/GB-mes, Glacier Instant Retrieval \$0{,}004/GB-mes, tarifa de monitorizaci\'on de Intelligent-Tiering \$0{,}0025/1.000 objetos/mes para $\ge 128\,$KB), simulamos 4 perfiles de \emph{buckets} de 50.000 objetos:
+\begin{itemize}
+  \item \emph{Data Lake} mixto (media $2{,}6\,$MB) y Parquet/ML grandes ($10$--$100\,$MB): \textbf{refutado} — S3 Intelligent-Tiering ya captura el 91{,}5\%--99{,}0\% del \'Optimo Or\'aculo (brecha de solo $1{,}0\%$--$8{,}5\%$).
+  \item \emph{Objetos fr\'ios peque\~nos-medios} ($150$--$500\,$KB): la tasa de monitorizaci\'on de Intelligent-Tiering supera en $2{,}5\times$ al propio almacenamiento en Glacier-IR; el or\'aculo ahorra \textbf{54{,}6\%} frente a Intelligent-Tiering y \textbf{12{,}0\%} frente a la mejor clase nativa \'unica.
+  \item \emph{Objetos diminutos fr\'ios} ($10$--$100\,$KB, bajo el umbral de $128\,$KB de IT): la compactaci\'on en paquetes de $10\,$MB en Glacier-IR reduce el coste de almacenamiento en \textbf{69{,}7\%} frente a la mejor clase nativa (pendiente de descontar c\'omputo/\'indice y validar en trazas reales de accesos).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{wu2024} Z.~Wu et al., \emph{Can't Be Late: Optimizing Spot Instance Savings under Deadlines}, USENIX NSDI '24, 2024. \url{https://www.usenix.org/system/files/nsdi24-wu-zhanghao.pdf}
+\bibitem{spottraces} SkyPilot Org, \emph{Spot Traces Dataset (Preemption and Availability Traces)}, GitHub, 2023--2024. \url{https://github.com/skypilot-org/spot-traces}
+\bibitem{young1974} J.~W.~Young, \emph{A First Order Approximation to the Optimum Checkpoint Interval}, Comm.\ ACM, 17(9):530--531, 1974.
+\bibitem{daly2006} J.~T.~Daly, \emph{A Higher Order Estimate of the Optimum Checkpoint Interval for Restart Dumps}, Future Generation Computer Systems, 22(3):303--312, 2006.
+\bibitem{toueg1984} S.~Toueg y O.~Babaoglu, \emph{On the Optimum Checkpoint Selection Problem}, SIAM J.\ Comput., 13(3):630--649, 1984.
+\bibitem{yi2010} S.~Yi, D.~Kondo y A.~Andrzejak, \emph{Reducing Costs of Spot Instances via Checkpointing in the Amazon Elastic Compute Cloud}, IEEE CLOUD, 2010.
+\bibitem{awss3} Amazon Web Services, \emph{Amazon S3 Pricing (US East N.\ Virginia)}, consultado dic.\ 2026. \url{https://aws.amazon.com/s3/pricing/}
+\end{thebibliography}
+
+\end{document}

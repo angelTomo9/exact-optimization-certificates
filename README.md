@@ -3,11 +3,13 @@
 **Author:** Angel Moreno Gutierrez  
 **ORCID:** [0009-0007-3643-4328](https://orcid.org/0009-0007-3643-4328)
 
-This repository collects formally proved theoretical results, technical reports, and **exact rational computational certificates** (zero floating-point error, using Python's `fractions.Fraction` and exact modular linear algebra) across three areas of mathematical optimization and online algorithms:
+This repository collects formally proved theoretical results, technical reports, and **exact rational computational certificates** (zero floating-point error, using Python's `fractions.Fraction` and exact modular linear algebra) across five areas of mathematical optimization and online/systems algorithms:
 
 1. **Symmetric Traveling Salesman Problem ($\operatorname{STSP}$) Polyhedral Theory:** exact primal-dual closure $\operatorname{LP} = \operatorname{OPT}$ on the Boyd–Sebő weighted $k$-donuts for $k = 4, 5, 6, 7, 8, 9$ (up to $n = 180$, $16{,}110$ edges), exact face dimension $\dim(F) = 598$ on $c(4)$, an explicit counterexample at $c(11)$ ($n = 264$) establishing the $3k - 7$ threshold, and exact 2-cut closure of the infinite odd Held–Karp $\frac{4}{3}$-gap family $G_k$.
 2. **Online Dependency-Constrained Caching (Rent-Passing Landlord — RPL):** formal 10-page technical report (PDF), exact rational Young-potential verification on general DAGs, an exact event-driven $O(|P_t|(H + \log N))$ engine for rooted prefix forests (plus [`v1.1`](rpl_dependency_caching/rpl_fast_forest_v1_1.py) exact forest audit), and a Mooncake FAST'25 real-trace benchmark (`v1.0-frozen`).
 3. **Two-Stage Adjustable Robust Optimization (ARO), LDR, Piecewise Affine Decision Rules (PADR) & MIN-MO-HINGES:** structural monotonicity of initial exposure, capital efficiency ($\text{ROC}$) divergence under correlated uncertainty, exact 2D/3D/4D GPU-TSRFP PADR certificates, breakpoint elimination, exact $K^*_{\text{MO}}$ dual lower bounds, and the **Infinite Uniform Clutter Family Theorem $\mathcal{T}_n = \binom{[n]}{n-1}$ ($\forall n \ge 4$, exact integrality gap $2 - \frac{2}{n} \to 2$ in fixed $d = 3$)** alongside exact certificates for $J_3$, closing-cut $\{0,4\}$, and $\mathcal{T}_4 \dots \mathcal{T}_7$.
+4. **Bicriteria 2-Color Bin Packing (`bicriteria_bin_packing/`):** complete real-length proof establishing exact minimality at **11 items** for unsupported Pareto-efficient points (every $\le 10$-item instance has a convex supported frontier), complete necessary-and-sufficient combinatorial characterization **C1–C4**, parametric exact characterization ($3b > L$, $a + 2b \le L$, $2a + 2b > L$), and zero-dependency exact `Fraction` + HiGHS MILP verifiers.
+5. **Deadline-Constrained Adaptive Checkpointing on Heterogeneous Spot Instances (`spot_checkpointing_deadlines/`):** closed-form recurrence $X_i = v X_{i-1} + S - ic$, exact phase transition at $S_{\mathrm{crit}} = \frac{v}{v-1}c$, $A_{\max}/P_{\max} \to 2$ homogeneous capacity dominance, $\Theta(W)$ vs. $\Theta(\log W)$ checkpoint-count separation, exact rational verifier `verify_blocks_bc.py`, and chronological 50/50 out-of-sample audit on `skypilot-org/spot-traces`.
 
 ---
 
@@ -51,6 +53,22 @@ This repository collects formally proved theoretical results, technical reports,
 | [`nota_arbitraje_multinivel.md`](robust_sequential_optimization/nota_arbitraje_multinivel.md) | Triangular cycle $A \to B \to C \to A$ with observable multilevel order-book uncertainty: exact gap $\Delta V = \frac{9}{47}$, fee survival, and Helly superlevel characterization in $\mathbb{R}$. |
 | [`monotonicidad_exposicion_adaptabilidad.md`](robust_sequential_optimization/monotonicidad_exposicion_adaptabilidad.md) | Scalar two-stage robust model: proves $H(x) = G(x)$ on $[0, x_S^+]$, strict expansion $x_A^* > x_S^+$ whenever $V_A > V_S$, strong-convexity and lateral-derivative bounds, and exact two-book realization ($\Delta V = \frac{11}{240}$). |
 | [`nota_eficiencia_capital_mn_v1_1.md`](robust_sequential_optimization/nota_eficiencia_capital_mn_v1_1.md) | Two parallel routes with shared capital $Q$ and linear financing $\rho\,C(x)$: rectangular vs. correlated uncertainty, $\text{ROC}_A / \text{ROC}_S \to +\infty$ ($\mathcal{M}_n$, $\mathcal{M}_n^{(1/20)}$), three exact financing regimes separated by $\rho^*(n) = \frac{4}{50+11n}$, and bounded-resource impossibility theorem. |
+
+---
+
+## 4. Bicriteria 2-Color Bin Packing (`bicriteria_bin_packing/`)
+
+| Artifact | Scope & Key Result | Verification |
+|---|---|---|
+| [`teorema_11_piezas_informe.pdf`](bicriteria_bin_packing/teorema_11_piezas/teorema_11_piezas_informe.pdf) / [`.tex`](bicriteria_bin_packing/teorema_11_piezas/teorema_11_piezas_informe.tex) | **11-Piece Minimality & C1–C4 Characterization:** proves for arbitrary positive real lengths that $\le 10$ items always admit a fully supported convex Pareto frontier, constructs the canonical $L=11$ witness `[(7,0),(6,3),(5,5)]`, establishes exact necessary-and-sufficient conditions **C1–C4**, refines the parametric family to $3b > L,\, a + 2b \le L,\, 2a + 2b > L$, and proves the exact two-color BPPMCF equivalence. | [`verify_11piece_exact_fraction.py`](bicriteria_bin_packing/teorema_11_piezas/verify_11piece_exact_fraction.py) (`stdlib` exact `Fraction`, zero floats) + [`verify_11piece_theorem.py`](bicriteria_bin_packing/teorema_11_piezas/verify_11piece_theorem.py) (`HiGHS` MILP) + [`certificates_tables.json`](bicriteria_bin_packing/teorema_11_piezas/certificates_tables.json) |
+
+---
+
+## 5. Deadline-Constrained Adaptive Checkpointing on Spot Instances (`spot_checkpointing_deadlines/`)
+
+| Artifact | Scope & Key Result | Verification |
+|---|---|---|
+| [`spot_checkpointing_ronda3_informe.pdf`](spot_checkpointing_deadlines/spot_checkpointing_ronda3_informe.pdf) / [`.tex`](spot_checkpointing_deadlines/spot_checkpointing_ronda3_informe.tex) | **Heterogeneous Spot Checkpointing & Phase Transition:** closes homogeneous $A(n) - P(n) = \frac{c(n-1)(n-2)}{2}$ ($A_{\max}/P_{\max} \to 2$), exact heterogeneous recurrence $X_i = v X_{i-1} + S - ic$ with phase transition at $S_{\mathrm{crit}} = \frac{v}{v-1}c$, supercritical $\Theta(W)$ vs. $\Theta(\log W)$ separation, online zero-deadline-miss rule, and full empirical audit on AWS `skypilot-org/spot-traces`. | [`verify_blocks_bc.py`](spot_checkpointing_deadlines/verify_blocks_bc.py) (`fractions.Fraction` exact arithmetic) + [`run_spot_experiment.py`](spot_checkpointing_deadlines/run_spot_experiment.py) + [`spot_benchmark_results.csv`](spot_checkpointing_deadlines/results/spot_benchmark_results.csv) |
 
 ---
 
