@@ -1,0 +1,8 @@
+adversarios: OK en 0.020 s
+familia: OK en 81.589 s
+aleatorias: OK en 1.916 s
+exhaustivas: OK en 63.533 s
+
+real	2m27.970s
+user	2m27.057s
+sys	0m0.737s

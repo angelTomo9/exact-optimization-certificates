@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry,xcolor,booktabs,tabularx,array,microtype,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=Accent,urlcolor=Accent,citecolor=Accent]{hyperref}
+\geometry{left=22mm,right=22mm,top=22mm,bottom=20mm,includefoot}
+\definecolor{Ink}{HTML}{172F3A}
+\definecolor{Accent}{HTML}{006458}
+\definecolor{Subtle}{HTML}{48616D}
+\definecolor{Tint}{HTML}{E8F4F1}
+\hypersetup{
+  pdftitle={Cierre científico definitivo: cotas conjuntas exactas en corte lineal bicriterio con dos pedidos},
+  pdfsubject={Frontera eficiente, tope de mezclas, pérdida de la escalarización, contraste bibliográfico},
+  pdfauthor={Informe científico definitivo de cierre (Ronda 9)}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1.5pt minus 1pt}
+\setlength{\headheight}{15pt}
+\setlength{\arraycolsep}{6pt}
+\setlength{\fboxsep}{8pt}
+\linespread{1.04}
+\emergencystretch=2em
+\color{Ink}
+
+\newcommand{\Opt}{\operatorname{OPT}}
+\newcommand{\bS}{b_{\mathrm S}}
+\newcommand{\bs}{b^\star}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\pp}[2]{\par\noindent\textcolor{Accent}{\sffamily\bfseries #1}\enspace #2\par}
+\newcommand{\tint}[1]{\noindent\colorbox{Tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\medskip\par}
+\newcommand{\block}[2]{\noindent{\color{Subtle}\small\sffamily\bfseries #1}\par
+{\color{Accent}\LARGE\bfseries #2}\par\nobreak\smallskip\hrule\medskip}
+
+\renewcommand{\refname}{Referencias principales}
+\renewcommand{\tablename}{Tabla}
+\newtheorem{lemma}{Lema}
+\newtheorem{theorem}{Teorema}
+\theoremstyle{remark}
+\newtheorem{remark}{Observación}
+\renewcommand{\proofname}{Demostración}
+
+\pagestyle{fancy}
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.45pt}
+\fancyfoot[L]{\small\color{Subtle}\sffamily CORTE LINEAL BICRITERIO \, / \, CIERRE DEFINITIVO (RONDA 9)}
+\fancyfoot[C]{}
+\fancyfoot[R]{\small\color{Subtle}\sffamily\bfseries \thepage}
+
+\begin{document}
+
+\block{RONDA 09 \, / \, 01 \quad DICTAMEN DEFINITIVO}{Cotas conjuntas exactas en corte lineal bicriterio}
+{\large\bfseries Dos pedidos, barras idénticas y pérdida exacta de la escalarización lineal bajo tope de mezclas}\par
+\smallskip
+
+\textbf{Conclusión del cierre científico.} La condición conjunta necesaria y suficiente para la pérdida de escalarización lineal $r = \bS - \bs$, la fórmula cerrada de la pérdida máxima $R(n,M)$, el cociente exacto máximo $\max \bS/\bs$ y la cota exacta sobre el número de pares eficientes no soportados $U$ son matemáticamente correctos en el modelo especificado. Este documento definitivo consolida los dos arbitrajes independientes de la Ronda~8, corrige dos imprecisiones detectadas en auditoría externa (la observación de signo sobre componentes negativas y la ubicación obligada de piezas pequeñas sobrantes en la barra especial $t+3$), documenta con evidencia primaria verificable el Ejemplo~4 del Suplemento Online de Barkel et al.\ (IJOC 2025/2026) y cierra esta línea de investigación separando corrección matemática, novedad científica y rentabilidad económica.
+
+\begin{theorem}[Región factible exacta]\label{thm:all}
+Sea $n\ge2$ el número de piezas repartidas en dos pedidos (colores) no vacíos $X,Y$ con longitudes reales en $(0,L]$, sea $M\ge0$ entero el tope de barras mixtas y sea $r=\bS-\bs$, donde $\bs$ minimiza el número de barras entre todos los planes factibles con $m\le M$ y $\bS$ minimiza el número de barras únicamente entre los pares eficientes soportados (antes de aplicar el tope) que satisfacen $m\le M$. Para un entero $r\ge1$ existe una instancia con exactamente esos $(n,M,r)$ si y solo si
+\begin{equation}\label{eq:joint}
+ M\ge2r+1,\qquad n\ge\max\{5r+6,\;2M+r+2\}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Pérdida máxima, cociente exacto y puntos no soportados]\label{thm:ratio}
+Fijados $n\ge2$ y $M\ge0$, los máximos exactos de $r$ y $\bS/\bs$ sobre todas las instancias son, respectivamente,
+\begin{align}
+ R(n,M) &=\max\!\left\{0,\min\!\left\{\floor{\frac{n-6}{5}},
+ \floor{\frac{M-1}{2}},\,n-2M-2\right\}\right\},\label{eq:r}\\
+ \max\frac{\bS}{\bs}&=1+\frac{R(n,M)}{\max\{M+2,\,2R(n,M)+4\}}.\label{eq:ratio}
+\end{align}
+Toda pérdida entera $0,\ldots,R(n,M)$ es alcanzable. Con $n,M$ libres, el supremo del cociente es $3/2$, sin alcanzarse. Además, el número máximo de pares eficientes no soportados para $n$ piezas es $U_{\max}(n)=\max\{0,\floor{(n-6)/5}\}$.
+\end{theorem}
+
+\smallskip
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$n$ & $M$ & $R(n,M)$ & Cociente máximo & Testigo $(\bs,\bS)$\\
+\midrule
+21 & 7  & 3 & $13/10$ & $(10,13)$\\
+21 & 8  & 3 & $13/10$ & $(10,13)$\\
+21 & 9  & 1 & $12/11$ & $(11,12)$\\
+21 & 10 & 0 & $1$ & Cualquier instancia\\
+26 & 9  & 4 & $4/3$ & $(12,16)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tint{\textbf{Lectura precisa del modelo.} La pérdida $r=\bS-\bs$ mide barras extra al explorar todas las sumas ponderadas $b+\lambda m$ ($\lambda\ge0$) \emph{sin tope} y posfiltrar por $m\le M$. No mide las barras extra de un optimizador exacto que impone $m\le M$ directamente (método $\varepsilon$-constraint). La fila $n=21,M=9$ usa una instancia distinta de $M=7,8$, y $R(n,M)$ no es monótona en $M$.}
+
+\pp{Atribución y trazabilidad.}{El umbral mínimo de obstrucción $n=11$ y el lema de incrementos proceden del \href{https://github.com/angelTomo9/exact-optimization-certificates/tree/main/bicriteria_bin_packing/teorema_11_piezas}{trabajo previo de Ángel}. Las extensiones intermedias aportaron $U_{\max}(n)=\max\{0,\floor{(n-6)/5}\}$, las cotas separadas para $r$ y $\sup\bS/\bs=3/2$. La extensión conjunta de la Ronda~8 formuló \eqref{eq:joint}--\eqref{eq:ratio} y su familia constructiva; el presente documento cierra la demostración formal, la verificación computacional doble y el contraste con fuentes primarias.}
+
+\newpage
+\block{RONDA 09 \, / \, 02 \quad FUNDAMENTOS}{Modelo, incrementos y puntos soportados}
+Sean $X,Y$ multiconjuntos disjuntos y no vacíos de piezas etiquetadas con longitudes reales en $(0,L]$, y $n=|X|+|Y|\ge2$. Un plan es una partición en barras no vacías de capacidad $L$, usando $b$ barras totales y $m$ barras \emph{mixtas} (que contienen al menos una pieza de cada color). Un par eficiente $(b,m)$ no es dominado minimizando ambas coordenadas. Es \emph{soportado} si minimiza $b+\lambda m$ sobre todos los planes factibles para algún $\lambda\ge0$, contando todos los empates entre pares eficientes como soportados (no se restringe a vértices estrictos de la envolvente).
+
+Sea $K=\Opt(X)+\Opt(Y)$ y $Q=K-\Opt(X\cup Y)$ (unión con multiplicidad). Para $0\le q\le Q$, sea $f(q)$ el mínimo número de barras mixtas con exactamente $K-q$ barras. En cada $q$ factible se empaquetan todas las piezas sin fraccionamiento. $U$ cuenta el número de pares eficientes no soportados en el espacio de objetivos $(b,m)$.
+
+\begin{lemma}[Incrementos]\label{lem:inc}
+Existe $f(q)$ para todo $0\le q\le Q$, con $f(0)=0$ y $f(q)-f(q-1)\ge1$ para todo $q\ge1$. Para todo $q\ge2$ vale $f(q)-f(q-1)\ge2$. Los pares $(K-q,f(q))$ ($0\le q\le Q$) constituyen exactamente toda la frontera eficiente.
+\end{lemma}
+\begin{proof}
+Si $q>0$, ningún plan de $K-q$ barras puede ser puro por definición de $K$. Dividir una barra mixta en sus dos partes puras añade una barra y elimina una mezcla; partiendo de $Q$ y repitiendo se genera todo el intervalo $\{0,\dots,Q\}$, y aplicarlo a un minimizador en $q$ da $f(q)-f(q-1)\ge1$. Si $q\ge2$, todo plan en $q$ tiene al menos dos mixtas: en dos barras mixtas, la suma total de ambos colores es a lo sumo $2L$, luego al menos uno de los dos colores suma a lo sumo $L$ entre ambas barras. Agrupando ese color en una barra pura y dejando las dos porciones del otro color en sendas barras puras se añade una barra y se eliminan dos mezclas, dando $f(q)-f(q-1)\ge2$. Fuera del intervalo, $b>K$ queda dominado por $(K,0)$ y $b<K-Q$ es infactible. El crecimiento estricto de $f$ garantiza que los $Q+1$ pares son exactamente los no dominados.
+\end{proof}
+
+Sea $h(q)=f(q)-2q$, y sea $p$ el \emph{último} índice que minimiza $h$. Por el Lema~\ref{lem:inc}, $h$ es no decreciente desde $q=1$; si $p\ge1$, entonces $h(1)=\cdots=h(p)$ y todos esos puntos son soportados con $\lambda=1/2$. El extremo $q=0$ es soportado para $\lambda$ suficientemente grande, y $q=Q$ lo es para $\lambda=0$ (y para $\lambda>0$ suficientemente pequeño si $Q>0$).
+
+En coordenadas $(q,f)$, minimizar $b+\lambda m = K-q+\lambda f(q)$ con $\lambda>0$ equivale a apoyar rectas de pendiente $1/\lambda$ desde abajo: los soportados son todos los puntos de la envolvente convexa inferior, incluidos los colineales. Si $s<j$ son dos índices soportados consecutivos, ningún punto estrictamente entre $s$ y $j$ yace sobre la cuerda que los une, y ambos extremos comparten el peso $\lambda=(j-s)/(f(j)-f(s))>0$.
+
+\pp{Cambio de planes por componentes.}{Dados dos planes factibles $A$ y $B$ de las mismas piezas etiquetadas, formamos su multigrafo bipartito: cada barra de $A$ y cada barra de $B$ es un vértice en su lado respectivo, y cada pieza etiquetada es una arista entre la barra que la contiene en $A$ y la barra que la contiene en $B$. Cada componente conexa contiene exactamente el mismo conjunto de piezas en $A$ y en $B$; por tanto, intercambiar el subplan de una componente entre $A$ y $B$ preserva la factibilidad global. Una componente conexa con $a$ vértices en $A$ y $c$ vértices en $B$ contiene al menos $a+c-1$ aristas (piezas), incluso en presencia de aristas paralelas, porque posee un árbol generador.}
+
+\newpage
+\block{RONDA 09 \, / \, 03 \quad COTA SUPERIOR}{Necesidad de la condición conjunta}
+Fijado $M\ge0$, sea $q$ el último índice con $f(q)\le M$ y sea $s$ el último índice soportado con $f(s)\le M$. Así $\bs=K-q$, $\bS=K-s$ y $r=q-s$. Si $r=0$, no hay nada que acotar. Si $r\ge1$, entonces $q<Q$ (pues $Q$ es soportado) y el siguiente índice soportado $j$ satisface $s<q<j\le Q$. Sea $d=j-s\ge r+1$.
+
+\pp{El salto entre soportados consecutivos.}{Si $s=0$, entonces $f(1)\ge3$: si fuese $f(1)\le2$, se tendría $h(1)\le h(0)=0$ y $h(i)\ge h(1)$ para todo $i\ge1$, por lo que el índice $1$ sería soportado con $\lambda=1/2$, contradiciendo $j\ge2$ sin soportados intermedios. Sumando los $d-1$ incrementos restantes ($\ge2$ por el Lema~\ref{lem:inc}) resulta $f(j)-f(s)\ge2d+1$. Si $s\ge1$, los $d$ incrementos entre $s$ y $j$ son todos $\ge2$; si fuesen todos iguales a $2$, los puntos intermedios serían colineales y soportados con $\lambda=1/2$, contradicción. En ambos casos vale $f(j)-f(s)\ge2d+1$.}
+
+Como $(q,f(q))$ queda estrictamente por encima de la cuerda entre $(s,f(s))$ y $(j,f(j))$ (pendiente $>2$), y $f(q)-f(s)$ es entero, se cumple $f(q)\ge f(s)+2r+1\ge 2r+1$, luego $M\ge f(q)\ge 2r+1$. Además $f(j)>M$ por maximalidad de $q$, y $f(j)\ge f(s)+2d+1\ge 2r+3$. Como en cualquier plan el total de barras es al menos el número de mixtas ($K-j\ge f(j)$), se deduce:
+\begin{equation}\label{eq:bars}
+ f(j)\ge\max\{M+1,\,2r+3\},\qquad
+ \bs=K-q\ge K-j+1\ge f(j)+1.
+\end{equation}
+
+\pp{Igualdad del coste ponderado por componentes.}{Tómense planes $A$ en $s$ (con $K-s$ barras y $f(s)$ mixtas) y $B$ en $j$ (con $K-j$ barras y $f(j)$ mixtas). Ambos minimizan $b+\lambda m$ para el mismo peso $\lambda=(j-s)/(f(j)-f(s))>0$. En cada componente conexa del multigrafo bipartito entre $A$ y $B$, el subplan de $A$ y el de $B$ deben tener exactamente el mismo coste ponderado $b_C+\lambda m_C$: si uno fuera estrictamente menor, reemplazar únicamente esa componente mejoraría estrictamente uno de los dos planes óptimos, imposible.
+
+Para cada componente, sea $e=a-c$ su diferencia de barras entre $A$ y $B$. Como la suma de $e$ sobre todas las componentes es $(K-s)-(K-j)=d>0$, existe al menos una componente conexa $C^\star$ con $e>0$. Al sustituir el subplan de $C^\star$ en $A$ por el de $B$, se obtiene un plan factible $A'$ que conserva el mismo coste ponderado óptimo y utiliza $K-(s+e)$ barras, con $s<s+e\le Q$. Su número de barras mixtas es exactamente $f(s+e)$: con $\lambda>0$, cualquier exceso por encima de $f(s+e)$ elevaría estrictamente el coste ponderado por encima del óptimo. En consecuencia, $(K-(s+e), f(s+e))$ es un par eficiente soportado. Como $s$ y $j$ son soportados consecutivos, necesariamente $s+e\ge j$, es decir, $e\ge d$. La prueba solo requiere esta componente positiva y no depende de descartar componentes de diferencia nula o negativa.}
+
+\pp{Conteo sin doble cómputo.}{Por conexidad, la componente $C^\star$ contiene al menos $a+c-1 = 2c+e-1$ piezas. Si $C^\star$ contiene $m_C$ barras mixtas de $B$, entonces fuera de $C^\star$ hay exactamente $f(j)-m_C$ barras mixtas de $B$, cada una con al menos $2$ piezas que no pertenecen a $C^\star$ (pues las componentes particionan las piezas). Como $c\ge m_C$ y $e\ge d\ge r+1$, resulta:}
+\begin{align*}
+ n &\ge (2c+e-1) + 2\bigl(f(j)-m_C\bigr)
+    = 2f(j) + 2(c-m_C) + e - 1
+    \ge 2f(j) + e - 1\\
+   &\ge 2\max\{M+1,\,2r+3\} + r
+    = \max\{2M+r+2,\;5r+6\}.
+\end{align*}
+Esto concluye la prueba de necesidad de \eqref{eq:joint}.
+
+\begin{remark}[Corrección sobre componentes con $e<0$ (errata de Ronda 8)]
+En una versión previa se añadió una observación accesoria afirmando que toda componente con $e=a-c<0$ satisfacía $|e|\ge d$ al intercambiarla desde $B$ hacia $A$ para obtener ahorro $j-|e|$. Dicho signo era erróneo: sustituir una componente con $a-c<0$ desde $B$ hacia $A$ reemplaza $c$ barras por $a$ barras en $B$, llevando el total de barras a $(K-j)+(a-c)=K-(j+|e|)$ (ahorro $j+|e|$, no $j-|e|$). Dicha observación se elimina por completo; la demostración principal arriba únicamente utiliza la existencia de una componente con $e>0$ y es íntegra sin ella.
+\end{remark}
+
+\tint{\textbf{Importancia de los empates colineales.} En $L=10$, $X=4\times4$, $Y=4\times6$, la frontera es $(6,0),(5,2),(4,4)$. Los tres pares minimizan $b+\frac{1}{2}m$. Un verificador que solo conservara vértices estrictos fabricaría una pérdida artificial que el teorema no contempla.}
+
+\newpage
+\block{RONDA 09 \, / \, 04 \quad CONSTRUCCIÓN}{Suficiencia y relleno exacto}
+Para $r\ge1$ y $M\ge2r+1$ fijos, definamos
+\[
+ t=r+1,\quad C=\max\{M+1,\,2t+1\},\quad
+ k=C-1-2t,\quad s_0=\left\lceil k/2\right\rceil,\quad L=2t+3.
+\]
+Los multiconjuntos base enteros son
+\begin{equation}\label{eq:family}
+ X=(\underbrace{1,\ldots,1}_{t},\,\underbrace{t+1,\ldots,t+1}_{C-1}),\qquad
+ Y=(\underbrace{t+2,\ldots,t+2}_{C-1},\,t+3),
+\end{equation}
+con número total de piezas $n_0=2C+t-1=\max\{5r+6,\,2M+r+2\}$. Toda pieza de $Y$ supera $L/2$, luego $\Opt(Y)=C$ y las $C$ piezas de $Y$ ocupan $C$ barras distintas en cualquier plan. Cada pieza grande de $X$ (longitud $t+1$) solo puede ir a una barra $Y$ ordinaria (llenando exactamente su hueco, pues $(t+1)+(t+2)=L$) o a una barra pura de $X$. En una barra pura de $X$ caben a lo sumo dos grandes (pues $3(t+1)>2t+3$ para $t\ge2$), y con dos grandes queda hueco para exactamente una pequeña ($2(t+1)+1=L$).
+
+Agrupando $t$ barras con $(t+1,t+1,1)$ y emparejando las $k$ grandes restantes en $s_0=\lceil k/2\rceil$ barras se obtiene $\Opt(X)=t+s_0$. Por otro lado, un plan conjunto de $C$ barras empareja cada grande de $X$ con una $Y$ ordinaria y agrupa las $t$ pequeñas en la barra de $t+3$ ($t+3+t=L$). Luego $K=C+t+s_0$ y $Q=t+s_0$.
+
+\pp{Tramo $0\le q\le s_0$.}{Un plan con $K-q$ barras dispone de exactamente $H=t+s_0-q$ barras puras de $X$. En ellas caben a lo sumo $2H$ grandes, por lo que al menos $\max\{0,k-2(s_0-q)\}$ grandes van a sendas barras $Y$ ordinarias. Esta cota se alcanza reservando $t$ puras para $(t+1,t+1,1)$ y llenando las $H-t$ puras restantes con dos grandes (o una sola en la última si $k$ es impar y $q=0$).}
+
+\pp{Tramo $q=s_0+i$ ($1\le i\le t$).}{Quedan $H=t-i$ barras puras de $X$, donde caben a lo sumo $2(t-i)$ grandes; por tanto, al menos $k+2i$ grandes van a sendas $Y$ ordinarias y agotan su capacidad ($2t+3=L$). Distingamos dos casos sobre las $H$ barras puras:
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item Si alguna barra pura aloja $\le 1$ grande, al menos $k+2i+1$ grandes deben ir a barras $Y$ ordinarias distintas, produciendo $\ge k+2i+1$ barras mixtas.
+ \item Si todas las $H$ puras alojan $2$ grandes, cada una solo admite a lo sumo una pequeña, dejando al menos $t-H=i\ge1$ pequeñas fuera de las puras. Como ninguna de las $k+2i$ mixtas $(t+1,t+2)$ tiene hueco libre, las pequeñas sobrantes deben colocarse en al menos una barra $Y$ adicional (sea una $Y$ ordinaria libre o la $Y$ especial $t+3$), forzando al menos $k+2i+1$ barras mixtas.
+\end{itemize}
+La suficiencia de $k+2i+1$ mixtas se obtiene colocando las $i$ pequeñas sobrantes en la barra $Y$ especial $t+3$.}
+
+\begin{remark}[Precisiones sobre la ubicación de las pequeñas sobrantes (errata de Ronda 8)]
+La cota inferior solo garantiza que se requiere \emph{una barra mixta adicional}, sin que las pequeñas sobrantes deban colocarse necesariamente junto a $t+3$. Por ejemplo, para $t=2,k=0$ ($L=7$, $X=(1,1,3,3,3,3)$, $Y=(4,4,4,4,5)$), el empaquetamiento factible $(3,3,1),(4,3),(4,3),(4,1),(4),(5)$ alcanza el óptimo $m=3$ para $b=6$ colocando la pieza pequeña sobrante junto a una pieza ordinaria $4$ en lugar de junto a $5$. Colocarlas en $t+3$ solo se invoca para demostrar la suficiencia.
+\end{remark}
+
+El perfil exacto de \eqref{eq:family} es, pues,
+\begin{equation}\label{eq:profile}
+ f(q)=
+ \begin{cases}
+ \max\{0,\,k-2(s_0-q)\}, & 0\le q\le s_0,\\
+ k+2i+1, & q=s_0+i,\quad 1\le i\le t.
+ \end{cases}
+\end{equation}
+Los saltos en $0\le q\le s_0$ son no decrecientes (todos $2$, o primero $1$ y luego $2$), y la cuerda desde $s_0$ hasta $Q=s_0+t$ tiene pendiente $2+1/t$, dejando estrictamente encima los $t-1=r$ puntos intermedios. Así, los soportados son exactamente $\{0,\dots,s_0\}\cup\{Q\}$. Como $f(Q-1)=C-2\le M<C=f(Q)$, resulta $\bs=C+1$, $\bS=C+t$ y $\bS-\bs=t-1=r$.
+
+\pp{Relleno exacto para $n\ge n_0$.}{Sea $h=n-n_0\ge0$. Multiplicando todas las longitudes de \eqref{eq:family} por $h+1$, tomando capacidad $L'=(h+1)L+h$ y añadiendo $h$ piezas de longitud $1$ a $X$: todo plan original aloja las $h$ piezas nuevas en cualquier barra que ya contenga $X$ (sin variar $b$ ni $m$); recíprocamente, al retirar las $h$ piezas nuevas de cualquier plan factible para $L'$, la suma restante en cada barra es múltiplo de $h+1$ y a lo sumo $(h+1)L+h$, luego no excede $(h+1)L$ (al ser enteras las longitudes originales de \eqref{eq:family}); desescalando y suprimiendo barras vacías no aumentan ni $b$ ni $m$. Por tanto, la frontera completa $(b,m)$ ---y con ella $U$, $r$ y $\bS/\bs$--- se preserva exactamente.}
+
+\newpage
+\block{RONDA 09 \, / \, 05 \quad CONSECUENCIAS Y TESTIGOS}{Máximo exacto, $U_{\max}(n)$ y controles}
+\pp{Demostración del Teorema~\ref{thm:ratio}.}{Para $r\ge1$, \eqref{eq:joint} equivale a $r\le\floor{(n-6)/5}$, $r\le\floor{(M-1)/2}$ y $r\le n-2M-2$; la familia \eqref{eq:family} y su relleno alcanzan todo entero $1\le r\le R(n,M)$, y $r=0$ se realiza con todas las piezas de longitud $L$ y ambos colores no vacíos, probando \eqref{eq:r}. Para el cociente, \eqref{eq:bars} implica $\bS/\bs\le 1+r/\max\{M+2,2r+4\}$ si $r\ge1$ (y $1$ si $r=0$). La función $g(r)=r/\max\{M+2,2r+4\}$ es estrictamente creciente en ambos tramos ($r/(M+2)$ y $\frac{1}{2}-\frac{1}{r+2}$), luego su máximo se alcanza en $r=R(n,M)$, y la construcción para $(n,M,R)$ realiza $\bs=C+1=\max\{M+2,2R+4\}$, probando \eqref{eq:ratio}. Con $M=2r+1$ y $r\to\infty$, $1+r/(2r+4)\to3/2$ sin alcanzarse para $r$ finito.}
+
+\pp{Cota exacta para $U$.}{Si $U>0$, los índices $0,\dots,p$ (donde $p$ es el último mínimo de $h(q)=f(q)-2q$) y $Q$ son soportados, luego $Q-p\ge U+1$. Comparando un minimizador en $p$ con uno en $Q$, toda componente positiva $e=a-c>0$ induce un plan híbrido en $p+e\le Q$ con $f(p+e)-f(p)\ge 2e+1$ (por maximalidad de $p$ e integralidad de $h$), luego $c\ge 2e+1$ y al menos $a+c-1\ge 5e+1$ piezas. Sumando sobre las componentes positivas (al menos una, con suma de $e$ al menos $Q-p$) da $n\ge 5(Q-p)+1\ge 5U+6$. La familia con $k=0$ y su relleno alcanzan $U=\floor{(n-6)/5}$ para todo $n\ge11$, cerrando $U_{\max}(n)=\max\{0,\floor{(n-6)/5}\}$.}
+
+\par\noindent\textcolor{Accent}{\sffamily\bfseries Testigos de control verificados.}\par
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \emph{Testigo industrial escalado a 6.000\,mm ($n=21$):} $X=4\times503+8\times2723$, $Y=8\times3253+1\times3953$ (longitudes efectivas con 3\,mm de sierra ya incluidos). Frontera exacta: $(13,0), (12,3), (11,5), (10,7), (9,9)$, soportados $q\in\{0,4\}$, $U=3$. Para $M=7$: $(\bs,\bS)=(10,13)$, $r=3$, $\bS/\bs=13/10$.
+ \item \emph{Control $n=21,M=9$:} $t=2,C=10,k=5,L=7$, frontera $(15,0), (14,1), (13,3), (12,5), (11,8), (10,10)$, $(\bs,\bS)=(11,12)$, $r=1$, $\bS/\bs=12/11$.
+ \item \emph{Frontera $n=26,M=9$ ($r=4$):} $t=5,C=11,k=0,L=13$, frontera $(16,0), (15,3), (14,5), (13,7), (12,9), (11,11)$, $(\bs,\bS)=(12,16)$, $r=4$, $\bS/\bs=4/3$.
+\end{itemize}
+
+\section*{Verificación computacional independiente (doble implementación)}
+Dos equipos de código completamente independientes en Python (biblioteca estándar, aritmética entera y racional exacta \texttt{fractions.Fraction}, sin suponer la forma de la construcción) auditaron el teorema mediante programación dinámica exacta (dos motores en \texttt{dot\_verifica\_r8.py} ---por cantidades y por subconjuntos etiquetados con bitsets--- más el motor canónico independiente de \texttt{gemini\_exact\_dp\_verifier.py}). No se repiten simulaciones masivas en la Ronda~9; la Tabla~\ref{tab:verif} consolida las verificaciones exactas ejecutadas en Ronda~8.
+
+\begin{table}[!htbp]
+\centering
+\caption{Consolidación de las verificaciones computacionales exactas independientes (0 violaciones en todos los conjuntos).}
+\label{tab:verif}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm}Xrr}
+\toprule
+\textbf{Motor} & \textbf{Conjunto de pruebas y semillas} & \textbf{Instancias} & \textbf{Resultado}\\
+\midrule
+Verificador 1 (\texttt{dot\_*}) & Construcción y rellenos $0..4$ ($1\le r\le8$, $2r+1\le M\le24$, hasta $n=62$) & 600 & 0 violaciones (81,59\,s)\\
+Verificador 1 (\texttt{dot\_*}) & Aleatorias uniformes y en umbrales ($2\le n\le14$, semilla \texttt{16122026}; 750 con 2.\textsuperscript{a} DP) & 2.400 & 0 violaciones, $U=0$ (1,92\,s)\\
+Verificador 1 (\texttt{dot\_*}) & Multiconjuntos pequeños exhaustivos ($2\le n\le9$ para $L=3..6$; $2\le n\le8$ para $L=7$) & 353.705 & 0 violaciones (63,53\,s)\\
+Verificador 1 (\texttt{dot\_*}) & Perturbaciones fuera de la familia ($\ge3$ longitudes/color, semilla \texttt{16122027}) & 240 & 173 con $U>0$, 0 viol. (1,60\,s)\\
+Verificador 2 (\texttt{gemini\_*}) & Barrido $n=11..23$ (97 ternas) + frontera $n=24..26$ (9 ternas, incl.\ $r=4$) & 106 & 0 violaciones (1,12\,s)\\
+Verificador 2 (\texttt{gemini\_*}) & Búsqueda densa $n\le10$ (semilla \texttt{2026121601}) y fuera de familia estructurada ($n\in[11,18]$, semilla \texttt{2026121602}) & 3.312 & 8 fuera de familia con $U,r\ge1$, 0 viol. (2,65\,s)\\
+Verificador 2 (\texttt{gemini\_*}) & Reproducción exacta de Barkel et al.\ (IJOC SM1, Sec.\,I, Ej.\,4: $C=4,n=15,W=24$) & 1 & $\bar{z}(6)=12,\bar{z}(7)=11,\bar{z}(8)=9$ (0,01\,s)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Dos testigos heterogéneos generados fuera de la familia por \nolinkurl{gemini_adversarial_outside_family.py} alcanzan exactamente el cociente máximo teórico: \texttt{rand\_struct\_125} ($n=15,L=50$, $X=[3,3,23,23,24^{\times4}]$, $Y=[26^{\times4},27,27,31]$, $M=6\Rightarrow b^\star=8,\bS=9,\bS/b^\star=9/8$) y \texttt{rand\_struct\_1399} ($n=13,L=30$, $X=[1,2,14^{\times5}]$, $Y=[16^{\times5},17]$, $M=5\Rightarrow b^\star=7,\bS=8,\bS/b^\star=8/7$).
+
+\newpage
+\block{RONDA 09 \, / \, 06 \quad PRIORIDAD Y EVIDENCIA PRIMARIA}{Contraste bibliográfico y procedencia documental}
+
+\pp{Fragmentación $z$ frente a mezcla $m$.}{En el \emph{Bin Packing Problem with Minimum Color Fragmentation} (BPPMCF) el objetivo es $z=\sum_c(\text{barras con color } c)$. Para $C=2$ colores y exactamente $b$ barras no vacías, $z=b+m$ y el óptimo en $b=K-q$ es $K-q+f(q)$. Si se permiten \emph{a lo sumo} $B$ barras, $z(B)=\min_{b\le B}(b+m(b))$. Aunque la segunda diferencia $\Delta^2 z=\Delta^2 m$ coincide cuando todas las barras se ocupan, las fronteras de Pareto en $(b,z)$ y $(b,m)$ pueden diferir cuando $f(q)-f(q-1)=1$ (que deja $z$ inalterado) y un tope de mixtas $m\le M$ no equivale a un tope $z\le Z$.}
+
+\par\noindent\textcolor{Accent}{\sffamily\bfseries Evidencia primaria verificable del Ejemplo~4 (Suplemento Online de Barkel et al., IJOC 2025/2026).}\enspace Se verificó directamente el PDF público del Suplemento Online de Barkel, Delorme, Malaguti y Monaci \cite{ijoc}:
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \textbf{Enlace directo al archivo original:} \url{https://pubsonline.informs.org/doi/suppl/10.1287/ijoc.2024.0972/suppl_file/ijoc.2024.0972.sm1.pdf} (página de suplemento: \url{https://pubsonline.informs.org/doi/suppl/10.1287/ijoc.2024.0972}).
+ \item \textbf{Localización exacta:} archivo \nolinkurl{ijoc.2024.0972.sm1.pdf} (9 páginas, 242.160 bytes, huella SHA-256 \texttt{d4806b54cad97d597e18a31171b78195\allowbreak fed86d2bd19c10bf613be932c3c2c459}), \textbf{Sección~I} (\emph{``An instance for which $\bar{z}(B+\Delta+1)-\bar{z}(B+\Delta)\ge\bar{z}(B+\Delta+2)-\bar{z}(B+\Delta+1)$ does not hold''}), \textbf{Ejemplo~4 y Figura~11, página~9}, citado en la Sección~5.2 (p.\,15 del adelanto / p.\,1030 final) del artículo principal.
+ \item \textbf{Datos exactos de la instancia:} $B=6$, $W=24$, $J=11$ tipos, $C=4$ colores, $n=15$ piezas; pesos $\{16,15,13,16,15,11,8,3,8,6,3\}$, colores $\{1,1,1,2,2,3,3,3,4,4,4\}$, demandas $\{1,1,2,1,1,1,1,1,2,2,2\}$. Los óptimos son $\bar{z}(6)=12$, $\bar{z}(7)=11$ y $\bar{z}(8)=9$ (reducción marginal de $1$ y luego $2$), reproducidos de forma independiente tanto por nuestra DP exacta como por auditoría externa.
+\end{itemize}
+El archivo de terceros no se redistribuye dentro del ZIP por derechos editoriales; el enlace público y la huella SHA-256 permiten su verificación directa.
+
+\par\noindent\textcolor{Accent}{\sffamily\bfseries Otros precedentes primarios contrastados.}\par
+\begin{itemize}\setlength{\itemsep}{2pt}
+ \item \textbf{Barkel et al., EJOR 2025, pp.\,57--68 \cite{ejor}:} en la versión publicada (Observación~1 y Teoremas~1--3, pp.\,61--63; Teorema~3 en p.\,63) se demuestra que $z(B)/z(B+1)$ puede ser arbitrariamente grande cuando crecen colores y barras (para $C=2$ su familia solo da $2B/(B+1)<2$). La Observación~1 exhibe la razón $3/2$ en dos colores comparando barras de un óptimo de fragmentación con un óptimo sin colores, cociente distinto de $\bS/\bs$ bajo tope $m\le M$.
+ \item \textbf{Mehrani et al., IJOC 2022 \cite{mehrani} y Bergman et al., CPAIOR 2019 \cite{bergman}:} introducen y modelan el BPPMCF a $B$ fijo, sin estudiar la región factible $(n,M,r)$ ni el cociente exacto de escalarización.
+ \item \textbf{Bazgan et al., TOCS 2022 \cite{bazgan} y Ehrgott (2005) \cite{ehrgott}:} analizan garantías generales de aproximación de la suma ponderada en optimización combinatoria bicriterio (Teorema~4, p.\,411, factor $2+\varepsilon$), sin cotas extremales dependientes de $(n,M)$ en corte lineal de dos colores.
+\end{itemize}
+
+\pp{Última búsqueda de prioridad (Ronda 9).}{Se realizó una búsqueda bibliográfica dirigida exclusivamente sobre las fórmulas exactas $R(n,M)$, $U_{\max}(n)=\floor{(n-6)/5}$, $5r+6$, $2M+r+2$ y el cociente máximo de escalarización $\bS/\bs$ con dos colores en empaquetamiento / corte lineal / fragmentación de color, sin obtener coincidencias en las bases públicas consultadas. Una búsqueda negativa no demuestra prioridad mundial ni sustituye una revisión por pares externa.}
+
+\block{RONDA 09 \, / \, 07 \quad SEPARACIÓN FINAL Y CIERRE}{Corrección, novedad y utilidad económica}
+\begin{description}\setlength{\itemsep}{3pt}
+ \item[Corrección matemática (cerrada).] Los Teoremas~\ref{thm:all} y \ref{thm:ratio} y el Lema~\ref{lem:inc} están demostrados sin lagunas ni dependencia de cálculos finitos, corregidas las dos erratas de la Ronda~8 y respaldados por más de 360.000 verificaciones exactas con 0 violaciones en dos implementaciones independientes.
+ \item[Novedad científica (abierta, sin reclamo de prioridad universal).] La no convexidad de la curva barras--fragmentación en BPPMCF ya constaba explícitamente en Barkel et al.\ \cite{ijoc} (Supl.\ Sec.\,I, Ej.\,4, con $C=4$ y $n=15$). Lo que permanece sin precedente localizado en las fuentes consultadas es la caracterización exacta para $C=2$ colores del triple $(n,M,r)$, el umbral mínimo $n=11$, la cota $U_{\max}(n)=\max\{0,\floor{(n-6)/5}\}$ y el cociente exacto \eqref{eq:ratio}.
+ \item[Rentabilidad económica (negativa; sin cambios).] El resultado tiene valor exclusivamente matemático y metodológico. En el conjunto industrial D1 solo $28$ de $184.394$ parejas de colores ($0{,}015\%$) cumplían a la vez $n\ge11$ y $Q\ge2$ (sin pérdidas observadas por falta de soporte), el ahorro previo de $6/9.118$ barras correspondía a un problema multipedido distinto, y en práctica basta imponer $m\le M$ directamente como restricción dura. No existe caso de negocio ni ingreso esperado derivado de cotas de peor caso.
+\end{description}
+
+\tint{\textbf{Cierre de la línea de investigación.} Con este informe y el paquete reproducible preparado para GitHub (con verificadores, resultados, referencias, comprobaciones SHA-256 y licencia pendiente de elección del autor), queda cerrada definitivamente la línea sobre corte lineal bicriterio con dos pedidos.}
+
+\begin{thebibliography}{9}\small
+\bibitem{ejor} M. Barkel, M. Delorme, E. Malaguti y M. Monaci.
+Bounds and heuristic algorithms for the bin packing problem with minimum color fragmentation.
+\emph{European Journal of Operational Research}, 320(1):57--68, 2025.
+\href{https://doi.org/10.1016/j.ejor.2024.08.007}{DOI}
+\quad \href{https://cris.unibo.it/retrieve/587acc61-0960-4d95-8359-12ddccebbbdb/1-s2.0-S0377221724006076-main.pdf}{PDF editorial}
+\quad \href{https://optimization-online.org/2024/02/bounds-and-heuristic-algorithms-for-the-bin-packing-problem-with-minimum-color-fragmentation/}{Preprint}.
+
+\bibitem{ijoc} M. Barkel, M. Delorme, E. Malaguti y M. Monaci.
+Pseudo-Polynomial Formulations for the Bin Packing Problem with Minimum Color Fragmentation.
+\emph{INFORMS Journal on Computing}, 38(3):1016--1031, 2026 (en línea ago.\,2025).
+\href{https://doi.org/10.1287/ijoc.2024.0972}{DOI}
+\quad \href{https://repository.tilburguniversity.edu/bitstreams/2ad5055f-fb02-458e-b66f-787e89e2fa85/download}{PDF institucional}
+\quad \href{https://pubsonline.informs.org/doi/suppl/10.1287/ijoc.2024.0972/suppl_file/ijoc.2024.0972.sm1.pdf}{Suplemento Online (SM1, Ej.\,4 p.\,9)}.
+
+\bibitem{bergman} D. Bergman, C. Cardonha y S. Mehrani.
+Binary Decision Diagrams for Bin Packing with Minimum Color Fragmentation.
+En \emph{CPAIOR 2019}, LNCS 11494, pp.\,57--66, Springer, 2019.
+
+\bibitem{mehrani} S. Mehrani, C. Cardonha y D. Bergman.
+Models and Algorithms for the Bin-Packing Problem with Minimum Color Fragmentation.
+\emph{INFORMS Journal on Computing}, 34(2):1070--1085, 2022.
+\href{https://doi.org/10.1287/ijoc.2021.1120}{DOI}.
+
+\bibitem{bazgan} C. Bazgan, S. Ruzika, C. Thielen y D. Vanderpooten.
+The Power of the Weighted Sum Scalarization for Approximating Multiobjective Optimization Problems.
+\emph{Theory of Computing Systems}, 66:395--415, 2022.
+\href{https://doi.org/10.1007/s00224-021-10066-5}{DOI}
+\quad \href{https://www.lamsade.dauphine.fr/~bazgan/Papers/TOCS22.pdf}{PDF de autores}.
+
+\bibitem{ehrgott} M. Ehrgott.
+\emph{Multicriteria Optimization} (2.\textsuperscript{a} ed.). Springer, Berlín, 2005.
+\end{thebibliography}
+
+\end{document}
